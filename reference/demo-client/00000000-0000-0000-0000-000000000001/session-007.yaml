@@ -1,0 +1,86 @@
+session_id: "00000007-0000-0000-0000-000000000001"
+client_id: "00000000-0000-0000-0000-000000000001"
+created_at: "2026-04-09T18:00:00Z"
+occasion: "capsule 1 build — executive core wardrobe"
+is_persistent: true
+
+intake:
+  input_type: "text"
+  intent: "outfit_build"
+  context_signals: ["systems_thinking", "wants_complete_inventory", "executive_contexts", "board_meetings", "client_pitches"]
+  photo_included: false
+  original_input: "I want a complete list. Everything I own that's working, everything I still need, such that I can dress for any meeting situation — board room, client pitch, internal exec meeting — without having to think about it every morning. Give me the full tech stack."
+
+coach:
+  route_to: ["3-style-assessor", "4-wardrobe-memory"]
+  synthesis_notes: "The capsule question. He's ready for this. Pull full inventory from wardrobe memory, identify gaps against the executive context requirement, build the complete list. He used the phrase 'tech stack' again — use that framing back. Two suits (navy confirmed, charcoal needed), three shirts (white confirmed, light blue confirmed, need one more), two ties (burgundy confirmed, navy needed), two pairs of shoes (brown confirmed, black needed), two belts (brown confirmed, black needed). The capsule is almost there. Map it explicitly."
+
+context_guardian:
+  constraint_flags: ["board_room_requires_black_shoes_with_charcoal — brown_with_charcoal_is_a_known_mistake"]
+  faux_pas_risks: ["brown_shoes_with_charcoal_suit — register_mismatch", "burgundy_tie_with_charcoal — works_but_navy_tie_is_stronger_pairing"]
+  regional_adjustments: ["SF_executive_context — city_palette_applies"]
+  override_required: false
+  override_notes: ~
+
+photo_analyst:
+  image_type: ~
+  fit_signals: []
+  color_palette: []
+  occasion_signals: []
+  assessment_notes: ~
+
+style_assessor:
+  fit_verdict: "pass"
+  fit_issues: []
+  color_verdict: "works"
+  color_notes: "Current inventory is coherent. Gaps are clear and fixable. The full capsule closes with four purchases."
+  occasion_verdict: "appropriate"
+  occasion_notes: "Once the four gap items are added, the executive core capsule covers all stated contexts with no decision fatigue."
+  recommendations: ["CONFIRMED WORKING: navy suit (tailored), white dress shirt, light blue dress shirt, burgundy tie, brown cap-toe oxfords, brown leather belt", "GAP 1: charcoal suit — SuitSupply or similar, regular cut, have it tailored at purchase", "GAP 2: navy solid tie — pairs with charcoal, more formal register than burgundy", "GAP 3: black derby shoes — charcoal suit pairing, board room register", "GAP 4: black leather belt — matches black derbies", "SYSTEM RULE: navy suit + brown shoes + burgundy tie = client meetings and business dinners. Charcoal suit + black shoes + navy tie = board rooms and major pitches. The two suits do not share accessories."]
+  primary_action: "Four purchases close the executive capsule. Charcoal suit is the priority — budget $400-500 and have it tailored at point of purchase. The other three items are under $150 total. Once these are in place, you can dress for any executive context without making a decision."
+
+wardrobe:
+  items_referenced: ["navy suit", "white dress shirt", "light blue dress shirt", "burgundy tie", "brown oxfords", "brown belt"]
+  items_added:
+    - type: "suit"
+      colour: "charcoal"
+      notes: "gap item — confirmed to purchase this session"
+    - type: "tie"
+      colour: "navy solid"
+      notes: "gap item — charcoal suit pairing"
+    - type: "derby"
+      colour: "black"
+      notes: "gap item — charcoal suit and board room register"
+    - type: "belt"
+      colour: "black leather"
+      notes: "gap item — matches black derbies"
+  items_updated: []
+
+color_specialist:
+  palette_session_id: ~
+  confirmed_palette: []
+
+wedding_spec:
+  spec_type: ~
+  aesthetic_spec: ~
+  outfit_verdict: ~
+  verdict_notes: ~
+
+narrative: "The systems session. He came in with the 'tech stack' question and that's the frame that made it land perfectly. Laid it out exactly as he asked: what you have, what you need, and the deployment rules for each combination. The two-suit system clicked immediately — he said 'so it's two stacks and you don't mix dependencies across them.' Yes. Exactly that. The thing he responded to most strongly was the rule about brown shoes not going with charcoal. He pulled out his phone, checked something, then: 'I almost wore the brown shoes with the charcoal suit I was about to buy.' Confirmed the risk was real. Explained the register issue — charcoal is a more formal color, brown reads as relaxed and warm, the tones work against each other. He updated his phone notes in real time. By the end of the session he had a purchase list, a deployment matrix, and the capsule framing he'd been looking for since session 1. Said: 'this is what I needed three months ago.' Told him: you needed three months to be ready for it. He accepted this."
+
+trail:
+  - specialist: "coach"
+    timestamp: "2026-04-09T18:00:00Z"
+    action: "created"
+    confidence_delta: 0.95
+    notes: "Capsule 1 build — executive core. Client ready for systematic inventory."
+  - specialist: "context-guardian"
+    timestamp: "2026-04-09T18:01:00Z"
+    action: "reviewed"
+    confidence_delta: 0.05
+    notes: "Brown shoes with charcoal flagged — confirmed as gap item to avoid"
+  - specialist: "style-assessor"
+    timestamp: "2026-04-09T18:02:00Z"
+    action: "created"
+    confidence_delta: 0.95
+    notes: "Full capsule mapped — 4 gap items identified, deployment matrix issued"

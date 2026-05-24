@@ -1,0 +1,187 @@
+     1|# preferences.yaml — Demo Client
+     2|# Test/demo use only. Read-only in Coach demo mode.
+     3|# Represents state after 10 coaching sessions.
+     4|
+     5|client:
+     6|  client_id: "00000000-0000-0000-0000-000000000001"
+     7|  first_session: "2026-01-15"
+     8|
+     9|wardrobe:
+    10|
+    11|  suits:
+    12|    - colour: "navy"
+    13|      cut: "slim"
+    14|      fit_notes: "tailored after session 2 — shoulder corrected, length shortened, trousers hemmed to half break"
+    15|      problems: []
+    16|      status: "wearable"
+    17|    - colour: "charcoal"
+    18|      cut: "regular"
+    19|      fit_notes: "acquired session 7 — fits well at shoulders, minor trouser hem still pending"
+    20|      problems: []
+    21|      status: "wearable"
+    22|    - colour: "burgundy windowpane"
+    23|      cut: "slim"
+    24|      fit_notes: "fits well — context is the constraint, not the garment. Holds for creative-industry client meetings, not board rooms."
+    25|      problems: []
+    26|      status: "wearable"
+    27|
+    28|  shirts:
+    29|    - colour: "white"
+    30|      type: "dress"
+    31|      fit_notes: "the workhorse — clean, correct, pairs with everything"
+    32|      status: "wearable"
+    33|    - colour: "light blue"
+    34|      type: "dress"
+    35|      fit_notes: "acquired session 7 — subtle texture, pairs with both suits"
+    36|      status: "wearable"
+    37|    - colour: "white"
+    38|      type: "casual"
+    39|      fit_notes: "Oxford cloth OCBD — smart casual anchor acquired session 8"
+    40|      status: "wearable"
+    41|    - colour: "navy"
+    42|      type: "casual"
+    43|      fit_notes: "OCBD — pairs with grey flannel trousers and navy chinos"
+    44|      status: "wearable"
+    45|
+    46|  trousers:
+    47|    - colour: "grey"
+    48|      type: "dress"
+    49|      break: "half"
+    50|      fit_notes: "flannel — capsule 2 smart casual core acquired session 8"
+    51|      status: "wearable"
+    52|    - colour: "navy"
+    53|      type: "chino"
+    54|      break: "half"
+    55|      fit_notes: "smart casual only — not interchangeable with suit trousers"
+    56|      status: "wearable"
+    57|    - colour: "black"
+    58|      type: "chino"
+    59|      break: "half"
+    60|      fit_notes: "versatile casual and smart casual range"
+    61|      status: "wearable"
+    62|    - colour: "grey"
+    63|      type: "chino"
+    64|      break: "half"
+    65|      fit_notes: "lighter weight, spring and summer smart casual"
+    66|      status: "wearable"
+    67|    - colour: "grey"
+    68|      type: "other"
+    69|      break: "full"
+    70|      fit_notes: "joggers — retired from professional use session 1. Still present. Still being worn on weekends. Coach is aware."
+    71|      status: "needs-alteration"
+    72|
+    73|  shoes:
+    74|    - type: "oxford"
+    75|      colour: "brown"
+    76|      material: "leather"
+    77|      fit_notes: "cap-toe — primary professional shoe, pairs with navy suit"
+    78|      status: "wearable"
+    79|    - type: "derby"
+    80|      colour: "black"
+    81|      material: "leather"
+    82|      fit_notes: "acquired session 7 — charcoal suit pairing, board room register"
+    83|      status: "wearable"
+    84|    - type: "loafer"
+    85|      colour: "tan"
+    86|      material: "suede"
+    87|      fit_notes: "acquired session 8 — smart casual anchor, friend's wedding deployment"
+    88|      status: "wearable"
+    89|    - type: "other"
+    90|      colour: "white"
+    91|      material: "canvas"
+    92|      fit_notes: "sneakers — casual only. Not in professional rotation. Non-negotiable per session 1."
+    93|      status: "wearable"
+    94|
+    95|  outerwear:
+    96|    - colour: "navy"
+    97|      type: "blazer"
+    98|      fit_notes: "unstructured — smart casual cornerstone acquired session 8. The piece that made him understand what 'casual' means when you have standards."
+    99|      status: "wearable"
+   100|
+   101|  accessories:
+   102|    - type: "tie"
+   103|      colour: "burgundy solid"
+   104|      notes: "first tie — reliable with navy suit, correct entry point"
+   105|    - type: "tie"
+   106|      colour: "navy solid"
+   107|      notes: "acquired session 7 — pairs with charcoal, board room register"
+   108|    - type: "pocket square"
+   109|      colour: "white linen"
+   110|      notes: "flat fold — the default, earns its place before the others"
+   111|    - type: "pocket square"
+   112|      colour: "burgundy"
+   113|      notes: "TV fold — the bold streak purchase that actually worked"
+   114|    - type: "pocket square"
+   115|      colour: "light green"
+   116|      notes: "session 6 — not yet cleared for deployment. Held in reserve."
+   117|    - type: "pocket square"
+   118|      colour: "orange"
+   119|      notes: "session 6 — not yet cleared for deployment. Held in reserve."
+   120|    - type: "belt"
+   121|      colour: "brown leather"
+   122|      notes: "acquired session 7 — matches brown oxfords, navy suit register"
+   123|    - type: "belt"
+   124|      colour: "black leather"
+   125|      notes: "acquired session 7 — matches black derbies, charcoal suit register"
+   126|
+   127|style_profile:
+   128|  vocabulary_level: "informed"
+   129|  confidence: "instincts"
+   130|  budget: "moderate"
+   131|  fashion_identity: "developed"
+   132|  default_register: "ceiling-ready"
+   133|
+   134|palette:
+   135|  resonates: "city"
+   136|  avoid: ""
+   137|
+   138|brands:
+   139|  owns: "uniqlo, cos, j.crew, suitsupply"
+   140|  responds_to: "clean lines, modular pieces, quality materials, clear purpose"
+   141|  dislikes: "loud logos, fast fashion, anything requiring ironing every time"
+   142|
+   143|preferences:
+   144|  likes: "capsule systems, clear rules, pieces that do multiple jobs, knowing exactly when to deploy what"
+   145|  dislikes: "ambiguous style advice, shopping without a brief, being told something looks good without being told why"
+   146|  meaningful: "efficiency, intentionality, commanding a room without announcing it"
+   147|
+   148|open_items:
+   149|  - item: "Burgundy windowpane suit — map 2-3 specific contexts where it deploys correctly so it earns rotation"
+   150|    priority: medium
+   151|    raised: "2026-03-12"
+   152|  - item: "Wedding outfit — own wedding, TBD pending partner's aesthetic vision from session 10"
+   153|    priority: high
+   154|    raised: "2026-05-20"
+   155|
+   156|sessions:
+   157|  - session_id: "00000001-0000-0000-0000-000000000001"
+   158|    date: "2026-01-15"
+   159|    topic: "initial wardrobe audit"
+   160|  - session_id: "00000002-0000-0000-0000-000000000001"
+   161|    date: "2026-01-29"
+   162|    topic: "navy suit fit check"
+   163|  - session_id: "00000003-0000-0000-0000-000000000001"
+   164|    date: "2026-02-12"
+   165|    topic: "client dinner prep"
+   166|  - session_id: "00000004-0000-0000-0000-000000000001"
+   167|    date: "2026-02-26"
+   168|    topic: "post-dinner debrief and next steps"
+   169|  - session_id: "00000005-0000-0000-0000-000000000001"
+   170|    date: "2026-03-12"
+   171|    topic: "burgundy windowpane — the bold streak"
+   172|  - session_id: "00000006-0000-0000-0000-000000000001"
+   173|    date: "2026-03-26"
+   174|    topic: "pocket squares and color hierarchy"
+   175|  - session_id: "00000007-0000-0000-0000-000000000001"
+   176|    date: "2026-04-09"
+   177|    topic: "capsule 1 — executive core"
+   178|  - session_id: "00000008-0000-0000-0000-000000000001"
+   179|    date: "2026-04-23"
+   180|    topic: "capsule 2 — social and smart casual"
+   181|  - session_id: "00000009-0000-0000-0000-000000000001"
+   182|    date: "2026-05-07"
+   183|    topic: "friend's wedding — first social deployment"
+   184|  - session_id: "00000010-0000-0000-0000-000000000001"
+   185|    date: "2026-05-20"
+   186|    topic: "proposal prep and wedding planning intake"
+   187|

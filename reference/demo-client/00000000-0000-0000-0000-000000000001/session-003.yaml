@@ -1,0 +1,81 @@
+session_id: "00000003-0000-0000-0000-000000000001"
+client_id: "00000000-0000-0000-0000-000000000001"
+created_at: "2026-02-12T17:45:00Z"
+occasion: "client dinner — downtown SF restaurant, VP from Salesforce"
+is_persistent: true
+
+intake:
+  input_type: "text"
+  intent: "occasion_advice"
+  context_signals: ["client_meeting", "business_dinner", "restaurant", "senior_external_stakeholder", "downtown_SF", "evening"]
+  photo_included: false
+  original_input: "I have a client dinner next Wednesday. Nice restaurant downtown, not formal but not casual. The other person is a VP from Salesforce I've been trying to get into a partnership with. What do I wear. The suit has been tailored, it came back last week."
+
+coach:
+  route_to: ["1-context-guardian", "3-style-assessor", "4-wardrobe-memory"]
+  synthesis_notes: "First high-stakes deployment. Suit is now tailored. Build a complete outfit from current inventory. Context: business dinner, senior external stakeholder, evening, SF — this is business formal leaning toward business professional. Not black tie, not business casual. Navy suit is the correct anchor. Need to confirm available accessories."
+
+context_guardian:
+  constraint_flags: ["external_stakeholder_dinner_requires_elevated_register_vs_internal_meeting", "SF_evening_business_dinner_slightly_more_formal_than_daytime_equivalent"]
+  faux_pas_risks: ["underdressing_for_partnership_conversation — first_impression_context", "wearing_the_suit_without_a_tie_for_this_specific_occasion"]
+  regional_adjustments: ["SF_city_palette — navy_and_burgundy_appropriate", "evening_context_lifts_formality_one_notch"]
+  override_required: false
+  override_notes: "No cultural or religious signals detected. Standard business dinner register applies."
+
+photo_analyst:
+  image_type: ~
+  fit_signals: []
+  color_palette: []
+  occasion_signals: []
+  assessment_notes: ~
+
+style_assessor:
+  fit_verdict: "pass"
+  fit_issues: []
+  color_verdict: "works"
+  color_notes: "Navy suit, white shirt, burgundy tie is a complete and correct combination. Brown oxfords ground it without being heavy. The palette is restrained and authoritative."
+  occasion_verdict: "appropriate"
+  occasion_notes: "Business dinner with senior external stakeholder, evening, nice restaurant — this outfit is correctly calibrated. Elevated enough to signal intent, not so formal it suggests miscalibration."
+  recommendations: ["navy suit (tailored)", "white dress shirt", "solid burgundy tie — four-in-hand knot", "brown cap-toe oxfords", "brown leather belt matching shoes", "optional: white linen pocket square flat fold adds finish without announcement"]
+  primary_action: "Wear the complete outfit as specified. The tie is not optional for this context — it signals that you understand what this dinner is. The pocket square is optional but correct if you want it."
+
+wardrobe:
+  items_referenced: ["navy suit", "white dress shirt", "burgundy tie", "brown oxfords", "brown belt"]
+  items_added:
+    - type: "tie"
+      colour: "burgundy solid"
+      notes: "confirmed in inventory — correct entry for this context"
+    - type: "belt"
+      colour: "brown leather"
+      notes: "confirmed in inventory — matches oxfords"
+  items_updated:
+    - "navy suit — status updated to wearable, tailoring complete"
+
+color_specialist:
+  palette_session_id: ~
+  confirmed_palette: []
+
+wedding_spec:
+  spec_type: ~
+  aesthetic_spec: ~
+  outfit_verdict: ~
+  verdict_notes: ~
+
+narrative: "First real deployment session. He came in wanting confirmation not coaching — he'd already thought about it and had a candidate outfit in mind. The instinct was right: navy suit, white shirt. He hadn't thought about the tie. When I said the tie was not optional for this context he asked why. Explained: the person across the table is a VP making an assessment. The tie doesn't make you look stiff — it makes you look like you understand what the dinner is. He accepted this but asked: 'what if they're not wearing a tie?' Answered directly: they're the VP. You're the person trying to earn the partnership. Different asymmetry. He paused, then: 'that actually makes sense.' Confirmed the pocket square as optional. He asked what the flat fold was. Showed him. He said he'd skip it for now, wanted to get the baseline right before adding variables. Correct instinct — filed it for later."
+
+trail:
+  - specialist: "coach"
+    timestamp: "2026-02-12T17:45:00Z"
+    action: "created"
+    confidence_delta: 0.9
+    notes: "Client dinner prep — first deployment session, suit tailoring confirmed complete"
+  - specialist: "context-guardian"
+    timestamp: "2026-02-12T17:46:00Z"
+    action: "reviewed"
+    confidence_delta: 0.1
+    notes: "Evening business dinner context lifts register slightly — tie confirmed appropriate"
+  - specialist: "style-assessor"
+    timestamp: "2026-02-12T17:47:00Z"
+    action: "created"
+    confidence_delta: 0.95
+    notes: "Fit=pass, color=works, occasion=appropriate — full outfit confirmed from inventory"

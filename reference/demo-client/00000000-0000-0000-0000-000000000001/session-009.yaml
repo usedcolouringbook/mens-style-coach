@@ -1,0 +1,74 @@
+session_id: "00000009-0000-0000-0000-000000000001"
+client_id: "00000000-0000-0000-0000-000000000001"
+created_at: "2026-05-07T16:00:00Z"
+occasion: "friend's garden wedding — pre-event confirmation and post-event debrief"
+is_persistent: true
+
+intake:
+  input_type: "photo_worn"
+  intent: "fit_check"
+  context_signals: ["garden_wedding", "semi_formal", "social_deployment", "pre_event_confirmation"]
+  photo_included: true
+  original_input: "Wedding is in two hours. Garden ceremony, outdoor dinner after. I'm wearing: unstructured navy blazer, grey flannel trousers, white OCBD, tan suede loafers. Photo attached. Is this right? Don't give me a list of changes, just tell me if I'm good to go."
+
+coach:
+  route_to: ["2-photo-analyst", "3-style-assessor", "1-context-guardian"]
+  synthesis_notes: "He wants a binary answer. Give him one. The outfit is the one confirmed in session 8. The only question is execution — does the photo show clean fit and correct register. If it does, tell him yes and let him go enjoy a wedding."
+
+context_guardian:
+  constraint_flags: []
+  faux_pas_risks: []
+  regional_adjustments: ["garden_outdoor_wedding_CA — semi_formal_register_confirmed_correct"]
+  override_required: false
+  override_notes: ~
+
+photo_analyst:
+  image_type: "worn_outfit"
+  fit_signals: ["blazer_shoulders_land_correctly", "trousers_break_at_half_clean", "OCBD_collar_laying_flat_not_stiff", "loafers_appropriate_for_occasion_and_weather", "overall_proportion_balanced"]
+  color_palette: ["navy_blazer", "grey_flannel", "white_shirt", "tan_suede"]
+  occasion_signals: ["garden_party", "semi_formal", "outdoor_daytime_to_evening"]
+  assessment_notes: "Outfit is correctly calibrated for the stated context. Register is right — elevated above casual, below business formal. The navy and grey read as intentional. The loafers and OCBD give it ease without slipping into underdressed. He looks like he belongs at a garden wedding. Full stop."
+
+style_assessor:
+  fit_verdict: "pass"
+  fit_issues: []
+  color_verdict: "works"
+  color_notes: "Navy, grey, white, tan — restrained, intentional, appropriate for outdoor semi-formal."
+  occasion_verdict: "appropriate"
+  occasion_notes: "Garden wedding, semi-formal, outdoor. This outfit is correctly calibrated. No adjustments needed."
+  recommendations: []
+  primary_action: "You're good to go."
+
+wardrobe:
+  items_referenced: ["navy blazer", "grey flannel trousers", "white OCBD", "tan suede loafers"]
+  items_added: []
+  items_updated: []
+
+color_specialist:
+  palette_session_id: ~
+  confirmed_palette: []
+
+wedding_spec:
+  spec_type: ~
+  aesthetic_spec: ~
+  outfit_verdict: ~
+  verdict_notes: ~
+
+narrative: "Pre-wedding confirmation and post-event debrief combined. The pre-event: he sent a photo two hours before and asked for a binary answer. The outfit was correct — exactly what was confirmed in session 8. Told him: you're good to go. He replied: 'just that?' Yes. Just that. You planned for this. The system worked. The post-event note came three days later, added to this session. He said it went well. He said multiple people commented. He said his girlfriend said: 'you look like yourself but the version of yourself that owns things.' He wrote: 'I think I understand what she meant. I think this is what clothes are supposed to do.' Filed this. It is. That's exactly what they're supposed to do. Also noted: he helped his friend's younger brother get dressed the morning of the wedding. The brother didn't know what to wear. He did. He sorted it out. He didn't mention this as a significant event but it is — the knowledge has become transferable. He's not just dressed, he's fluent."
+
+trail:
+  - specialist: "coach"
+    timestamp: "2026-05-07T16:00:00Z"
+    action: "created"
+    confidence_delta: 0.98
+    notes: "Pre-wedding confirmation — binary answer requested and given"
+  - specialist: "photo-analyst"
+    timestamp: "2026-05-07T16:01:00Z"
+    action: "created"
+    confidence_delta: 0.98
+    notes: "Outfit confirmed — register correct, fit clean, occasion appropriate"
+  - specialist: "style-assessor"
+    timestamp: "2026-05-07T16:02:00Z"
+    action: "created"
+    confidence_delta: 0.98
+    notes: "Fit=pass, color=works, occasion=appropriate. Primary action: you're good to go."

@@ -1,0 +1,69 @@
+# Session Template — Mens Style Coach Persistence System
+# One file per coaching session, passed between specialists.
+# Narrative block extracted by parse-narrative.sh → narrative-master.md
+#
+# Required fields must be populated before the session begins.
+# Optional fields are filled as they are established — never fabricated.
+
+session_id: ~
+client_id: ~
+created_at: ~
+occasion: ~
+is_persistent: ~          # true | false — set at intake
+
+intake:
+  input_type: ~           # text | photo_worn | photo_inspiration | combined
+  intent: ~               # fit_check | color_check | outfit_build | occasion_advice | general
+  context_signals: []
+  photo_included: false
+  original_input: ~
+
+coach:
+  route_to: []
+  synthesis_notes: ~
+
+context_guardian:
+  constraint_flags: []
+  faux_pas_risks: []
+  regional_adjustments: []
+  override_required: false
+  override_notes: ~
+
+photo_analyst:
+  image_type: ~
+  fit_signals: []
+  color_palette: []
+  occasion_signals: []
+  assessment_notes: ~
+
+style_assessor:
+  fit_verdict: ~
+  fit_issues: []
+  color_verdict: ~
+  color_notes: ~
+  occasion_verdict: ~
+  occasion_notes: ~
+  recommendations: []
+  primary_action: ~
+
+wardrobe:
+  items_referenced: []
+  items_added: []
+  items_updated: []
+
+color_specialist:
+  palette_session_id: ~
+  confirmed_palette: []
+
+wedding_spec:
+  spec_type: ~
+  aesthetic_spec: ~
+  outfit_verdict: ~
+  verdict_notes: ~
+
+# parse-narrative.sh extracts this block → appends to narrative-master.md
+# Write in plain language. For Coach's long-term understanding only.
+narrative: ~
+
+# Append-only. Never edit.
+trail: []

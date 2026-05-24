@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The California Standard — Men's Style Coach</title>
+<style>
+  :root {
+    /* City Register */
+    --carbon: #1e1e1e;
+    --charcoal: #2f2f2f;
+    --graphite: #4a4a4a;
+    --slate: #4a5260;
+    --steel-blue: #5a7191;
+    --cooled-navy: #1e3a5f;
+
+    /* Forest & Valley Register */
+    --dark-oak: #3b2314;
+    --tobacco: #7a5230;
+    --redwood: #7a3f2d;
+    --coffee: #5c3d28;
+    --caramel: #b87d4b;
+    --hunter-green: #2d4a2d;
+    --bark-grey: #6b6257;
+
+    /* Coast Register */
+    --deep-navy: #1e3357;
+    --teal: #2d6b6b;
+    --aqua: #4a9090;
+    --sky-blue: #5a8ab5;
+    --sea-glass: #7a9e8a;
+    --morro-grey: #7a8a8f;
+    --cream: #ede0cc;
+
+    /* Wine Country Register */
+    --port: #5c2d45;
+    --burgundy: #6b2d2d;
+    --augusta-green: #3d5c3a;
+    --dusty-rose: #c4907a;
+    --aged-gold: #b08040;
+    --earthy-sage: #8a9a7a;
+
+    /* Page tokens */
+    --ink: var(--carbon);
+    --warm-grey: var(--bark-grey);
+    --fog: #d8cbb4;
+    --sand: #c9baa0;
+    --accent: var(--aged-gold);
+    --accent-cool: var(--teal);
+    --surface-dark: var(--dark-oak);
+
+    /* Type Scale */
+    --type-hero: clamp(4rem, 9vw, 7.5rem);
+    --type-h2: clamp(2rem, 4vw, 3.2rem);
+    --type-h3: 1.2rem;
+    --type-label: 0.7rem;
+    --type-body: 1.05rem;
+    --type-small: 0.85rem;
+
+    /* Section Rhythm */
+    --space-section: 8rem;
+    --space-inner: 3rem;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: var(--type-body);
+  }
+
+  p {
+    font-size: var(--type-body);
+    color: var(--warm-grey);
+  }
+
+  /* SECTION LABELS — gold tracked caps with rule */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    margin-bottom: 1.5rem;
+    font-family: 'Georgia', serif;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--aged-gold);
+    flex-shrink: 0;
+  }
+
+  /* NAV — dark to match hero */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(15, 8, 3, 0.98);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--aged-gold);
+    padding: 1.25rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-mark {
+    font-size: var(--type-label);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.9;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: var(--type-small);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #c49840;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  /* HERO — dark & cinematic */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 2rem 6rem;
+    width: 100%;
+    background: radial-gradient(ellipse 90% 70% at 15% 80%, #4d2c18 0%, #3b2314 45%, #1e100a 100%);
+    overflow: hidden;
+  }
+
+  /* Subtle grain texture */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-left: 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-label {
+    font-size: var(--type-label);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--aged-gold);
+  }
+
+  .hero h1 {
+    font-size: var(--type-hero);
+    font-weight: normal;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 2.5rem;
+    max-width: 780px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--caramel);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: rgba(245,239,228,0.6);
+    max-width: 480px;
+    margin-bottom: 3.5rem;
+    font-family: 'Georgia', serif;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--aged-gold);
+    color: #1e100a;
+    padding: 1.1rem 3rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+  }
+
+  .btn-primary:hover {
+    background: var(--caramel);
+    color: #1e100a;
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: rgba(245,239,228,0.65);
+    padding: 1rem 2.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid rgba(245,239,228,0.2);
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(245,239,228,0.5);
+    color: var(--cream);
+  }
+
+  /* Gold rule at bottom of hero */
+  .hero-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--aged-gold);
+    margin-top: 5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.25);
+    z-index: 1;
+  }
+
+  /* METRICS STRIP */
+  .metrics-strip {
+    background: var(--coffee);
+    color: var(--cream);
+    padding: 2.5rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: var(--space-inner);
+    flex-wrap: wrap;
+  }
+
+  .metric { text-align: center; }
+
+  .metrics-strip .metric + .metric {
+    border-left: 1px solid rgba(255,255,255,0.1);
+    padding-left: 3rem;
+  }
+
+  .metric-value {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: normal;
+    font-style: italic;
+    font-family: 'Georgia', serif;
+    display: block;
+    color: var(--cream);
+  }
+
+  .metric-label {
+    font-size: var(--type-label);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.45);
+  }
+
+  /* WHO SECTION */
+  .who-section {
+    padding: var(--space-section) 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+
+  @media (max-width: 768px) { .who-grid { grid-template-columns: 1fr; } }
+
+  .who-content h2 {
+    font-size: var(--type-h2);
+    font-weight: normal;
+    line-height: 1.15;
+    margin-bottom: var(--space-inner);
+  }
+
+  .who-content p {
+    font-size: var(--type-body);
+    color: var(--warm-grey);
+    max-width: 580px;
+    margin-bottom: 1.2rem;
+  }
+
+  .who-content p strong {
+    color: var(--ink);
+    font-weight: normal;
+  }
+
+  .who-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 768px) { .who-cards { grid-template-columns: 1fr; } }
+
+  .who-card {
+    border-top: 2px solid var(--sand);
+    padding-top: 1.5rem;
+  }
+
+  .who-card h3 {
+    font-size: var(--type-h3);
+    font-weight: normal;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+
+  .who-card p {
+    font-size: var(--type-small);
+    color: var(--warm-grey);
+    max-width: none;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* PULL QUOTE STRIPE */
+  .pull-stripe {
+    background: var(--carbon);
+    padding: 7rem 2rem;
+  }
+
+  .pull-stripe-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .pull-stripe-inner blockquote {
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.4;
+    font-weight: normal;
+    margin-bottom: 2rem;
+  }
+
+  .pull-stripe-inner cite {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    font-style: normal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .pull-stripe-inner cite::before,
+  .pull-stripe-inner cite::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--aged-gold);
+  }
+
+  /* MARCUS SECTION */
+  .marcus-section {
+    background: var(--fog);
+    padding: var(--space-section) 2rem;
+  }
+
+  .marcus-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .marcus-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-inner);
+    margin-bottom: 3rem;
+  }
+
+  @media (max-width: 768px) { .marcus-header { flex-direction: column; } }
+
+  .marcus-bio {
+    font-size: var(--type-small);
+    letter-spacing: 0.05em;
+    color: var(--warm-grey);
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25rem;
+    max-width: 280px;
+    line-height: 1.9;
+  }
+
+  .sessions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: var(--space-inner);
+  }
+
+  .session-card {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-top: 3px solid var(--sand);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .session-card:hover {
+    border-top-color: var(--aged-gold);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .session-card.active {
+    border-top-color: var(--aged-gold);
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .session-num {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .session-title {
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .session-detail {
+    margin-top: 2rem;
+    background: white;
+    border-top: 3px solid var(--aged-gold);
+    padding: 2.5rem 3rem;
+    display: none;
+  }
+
+  .session-detail.visible { display: block; }
+
+  .exchange { font-size: var(--type-body); line-height: 1.85; }
+  .exchange .marcus { color: var(--warm-grey); }
+  .exchange .graham { color: var(--ink); }
+  .exchange p { margin-bottom: 1.25rem; }
+
+  .exchange-speaker {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  /* HOW SECTION */
+  .how-section {
+    padding: var(--space-section) 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .how-section > h2 {
+    font-size: var(--type-h2);
+    font-weight: normal;
+    line-height: 1.2;
+    max-width: 640px;
+    margin-bottom: 1.5rem;
+  }
+
+  .how-section > p {
+    max-width: 580px;
+    margin-bottom: var(--space-inner);
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    margin-top: var(--space-inner);
+  }
+
+  @media (max-width: 640px) {
+    .how-grid { grid-template-columns: 1fr; }
+    .how-step { border-right: none !important; border-bottom: 1px solid var(--sand); }
+    .how-step:last-child { border-bottom: none; }
+  }
+
+  .how-step {
+    padding: 2.5rem 2rem 2.5rem 0;
+    border-top: 2px solid var(--aged-gold);
+    border-right: 1px solid var(--sand);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .how-step:last-child { border-right: none; padding-right: 0; }
+  .how-step:not(:first-child) { padding-left: 2rem; }
+
+  /* Editorial step number — watermark behind content */
+  .step-num {
+    font-size: clamp(5rem, 10vw, 8rem);
+    color: #c49840;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    line-height: 1;
+    display: block;
+    margin-bottom: -1.5rem;
+    opacity: 0.75;
+    user-select: none;
+  }
+
+  .how-step h3 {
+    font-size: 1.05rem;
+    font-weight: normal;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+
+  .how-step p {
+    font-size: var(--type-small);
+    color: var(--warm-grey);
+    max-width: none;
+    margin: 0;
+    position: relative;
+    line-height: 1.65;
+  }
+
+  /* PALETTE SECTION */
+  .palette-section {
+    background: var(--cooled-navy);
+    color: var(--cream);
+    padding: var(--space-section) 2rem;
+  }
+
+  .palette-inner { max-width: 1100px; margin: 0 auto; }
+
+  .palette-inner .section-label { color: rgba(245,239,228,0.4); }
+  .palette-inner .section-label::before { background: rgba(245,239,228,0.4); }
+
+  .palette-inner h2 {
+    color: var(--cream);
+    max-width: 560px;
+    font-size: var(--type-h2);
+    font-weight: normal;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+
+  .palette-inner > p {
+    color: rgba(245,239,228,0.55);
+    max-width: 480px;
+    font-size: var(--type-body);
+  }
+
+  .palette-registers {
+    display: flex;
+    gap: 0;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 2rem;
+  }
+
+  .palette-register {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-right: 2.5rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    margin-right: 2.5rem;
+  }
+
+  .palette-register:last-child {
+    border-right: none;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  .register-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    font-family: sans-serif;
+  }
+
+  .register-swatches { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    position: relative;
+  }
+
+  .swatch:hover { transform: scale(1.2); }
+
+  .swatch-label {
+    position: absolute;
+    bottom: -1.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-family: sans-serif;
+  }
+
+  .swatch:hover .swatch-label { opacity: 1; }
+
+  .palette-note {
+    margin-top: var(--space-inner);
+    font-size: var(--type-small);
+    color: rgba(255,255,255,0.2);
+    font-style: italic;
+  }
+
+  /* TRY SECTION */
+  .try-section {
+    background: var(--fog);
+    padding: var(--space-section) 2rem;
+  }
+
+  .try-inner { max-width: 1100px; margin: 0 auto; }
+
+  .try-inner h2 {
+    font-size: var(--type-h2);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: var(--space-inner) 0;
+  }
+
+  @media (max-width: 640px) { .scenario-grid { grid-template-columns: 1fr; } }
+
+  .scenario {
+    border: 1px solid var(--sand);
+    border-top: 2px solid var(--sand);
+    background: var(--cream);
+    padding: 1.75rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    text-align: left;
+    font-family: 'Georgia', serif;
+    font-size: var(--type-body);
+    color: var(--warm-grey);
+    line-height: 1.5;
+  }
+
+  .scenario:hover {
+    border-top-color: var(--tobacco);
+    background: white;
+    color: var(--ink);
+  }
+
+  .scenario.selected {
+    border-top-color: var(--tobacco);
+    background: white;
+    color: var(--ink);
+  }
+
+  .scenario-tag {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--tobacco);
+    margin-bottom: 0.5rem;
+  }
+
+  .prompt-output {
+    background: white;
+    border: 1px solid var(--sand);
+    border-left: 3px solid var(--tobacco);
+    padding: 1.75rem 2rem;
+    font-size: var(--type-body);
+    color: var(--ink);
+    margin-top: 0.5rem;
+    display: none;
+    line-height: 1.6;
+  }
+
+  .prompt-output.visible { display: block; }
+
+  .prompt-copy-hint {
+    font-size: 0.75rem;
+    color: var(--warm-grey);
+    display: block;
+    margin-top: 0.75rem;
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark-oak);
+    color: rgba(245,239,228,0.3);
+    padding: 4rem 2rem;
+    text-align: center;
+    font-size: var(--type-small);
+    letter-spacing: 0.05em;
+  }
+
+  footer a { color: var(--caramel); text-decoration: none; }
+
+  .footer-tagline {
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(245,239,228,0.4);
+    margin-bottom: 1.5rem;
+  }
+
+  footer .footer-rule {
+    width: 40px;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 1.5rem auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-mark">The California Standard</span>
+  <ul class="nav-links">
+    <li><a href="#who">Who</a></li>
+    <li><a href="#marcus">Marcus</a></li>
+    <li><a href="#palette">Palette</a></li>
+    <li><a href="#try">Try It</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-label">Men's Style Coach — California Standard</p>
+    <h1>The man who walks in<br>and <em>owns</em> the room.</h1>
+    <p class="hero-sub">Graham H. Reed has spent fifty years understanding why some men do and most don't. He'll show you the difference.</p>
+    <div class="hero-actions">
+      <a href="#try" class="btn-primary">Start a Session</a>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS STRIP -->
+<div class="metrics-strip">
+  <div class="metric">
+    <span class="metric-value">11 Sessions</span>
+    <span class="metric-label">Total Coaching</span>
+  </div>
+  <div class="metric">
+    <span class="metric-value">8 Months</span>
+    <span class="metric-label">Time Invested</span>
+  </div>
+  <div class="metric">
+    <span class="metric-value">One Man</span>
+    <span class="metric-label">Rebuilt from Scratch</span>
+  </div>
+</div>
+
+<!-- WHO SECTION -->
+<section id="who" class="who-section">
+  <div class="who-grid">
+    <div class="who-content">
+      <span class="section-label">The Coach</span>
+      <h2>Not a stylist. Not a brand. A man who has been in the rooms.</h2>
+      <p>Graham H. Reed grew up between Santa Barbara and Irvine. He built his eye in San Francisco in the seventies — on the street, in the showrooms, in the rooms where things were decided — and spent the decades since bringing that same standard to Fortune 500 boardrooms, professional sidelines, film sets, and private dinners in cities most people only read about.</p>
+      <p>He has dressed men with unlimited budgets and men with nothing to spare. <strong>The standard is the same for both.</strong></p>
+      <p>The coaching is direct. The standard is non-negotiable. And it works for any man, at any budget, in any context — as long as he shows up ready to be told the truth.</p>
+    </div>
+    <div class="who-cards">
+      <div class="who-card">
+        <h3>First interviews requiring a suit</h3>
+        <p>Any industry, any role. If the situation calls for a suit, you'll know exactly what to wear and exactly why.</p>
+      </div>
+      <div class="who-card">
+        <h3>Formal events</h3>
+        <p>Weddings, proms, black-tie, garden parties. The rules exist. He knows them. He'll tell you when to follow them and when you have room.</p>
+      </div>
+      <div class="who-card">
+        <h3>Business professional and casual</h3>
+        <p>The daily uniform of a man who is building something. Looking like you belong in the room before you've earned it.</p>
+      </div>
+      <div class="who-card">
+        <h3>Everyday wear with flair</h3>
+        <p>Where Johnnie-O lives. Where Robert Graham earns its price tag. Where Au Noir's edge doesn't feel like a statement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE STRIPE -->
+<div class="pull-stripe">
+  <div class="pull-stripe-inner">
+    <blockquote>"The tailor costs forty dollars. The impression costs nothing to fix now and everything to make later."</blockquote>
+    <cite>Graham H. Reed — Session 03</cite>
+  </div>
+</div>
+
+<!-- MARCUS SECTION -->
+<section id="marcus" class="marcus-section">
+  <div class="marcus-inner">
+    <span class="section-label">Demo Client — 11 Sessions</span>
+    <div class="marcus-header">
+      <h2 style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: normal; line-height: 1.2; max-width: 420px;">Marcus. Eight months. One man, rebuilt.</h2>
+      <div class="marcus-bio">
+        <strong>Marcus</strong><br>
+        34 years old<br>
+        Director of Engineering<br>
+        Left a startup where joggers were fine.<br>
+        New role has board exposure from day one.<br>
+        Eleven sessions. Eight months.
+      </div>
+    </div>
+    <p style="color: var(--warm-grey); font-size: 1.05rem; max-width: 560px; margin-bottom: 2rem;">He arrived with almost nothing deployable. He ends planning his Sonoma vineyard wedding from a wardrobe he understands. Select a session to read the exchange.</p>
+
+    <div class="sessions">
+      <div class="session-card" onclick="showSession(1, this)">
+        <span class="session-num">Session 01</span>
+        <div class="session-title">The inventory. Almost nothing deployable.</div>
+      </div>
+      <div class="session-card" onclick="showSession(3, this)">
+        <span class="session-num">Session 03</span>
+        <div class="session-title">First board meeting. What to wear.</div>
+      </div>
+      <div class="session-card" onclick="showSession(6, this)">
+        <span class="session-num">Session 06</span>
+        <div class="session-title">Client dinners. Standing out without trying.</div>
+      </div>
+      <div class="session-card" onclick="showSession(11, this)">
+        <span class="session-num">Session 11</span>
+        <div class="session-title">Sonoma wedding. The full picture.</div>
+      </div>
+    </div>
+
+    <div class="session-detail" id="session-detail">
+      <div class="exchange" id="exchange-content"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW SECTION -->
+<section class="how-section">
+  <span class="section-label">How It Works</span>
+  <h2>The specialist layer is invisible. Everything comes from the Coach.</h2>
+  <p>Behind every response, a structured system runs. Context Guardian checks for cultural flags. Photo Analyst reads fit signals. Style Assessor delivers verdicts. Wardrobe Memory tracks what you own. The Coach synthesizes all of it — the user sees none of it.</p>
+
+  <div class="how-grid">
+    <div class="how-step">
+      <span class="step-num">01</span>
+      <h3>You send a message or a photo</h3>
+      <p>Text, image, or both. The Coach reads intent, detects context signals, routes to specialists.</p>
+    </div>
+    <div class="how-step">
+      <span class="step-num">02</span>
+      <h3>Specialists assess behind the scenes</h3>
+      <p>Six specialists activate on demand. Context Guardian, Photo Analyst, Style Assessor, Wardrobe Memory, Wedding Spec, Color Specialist.</p>
+    </div>
+    <div class="how-step">
+      <span class="step-num">03</span>
+      <h3>The Coach delivers coaching</h3>
+      <p>One voice. All synthesis. Every response comes from Graham — direct, grounded, non-negotiable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PALETTE SECTION -->
+<section id="palette" class="palette-section">
+  <div class="palette-inner">
+    <span class="section-label">The Live Palette</span>
+    <h2>When the conversation turns to colour, it opens in real time.</h2>
+    <p>The Coach opens a live swatch session and shares one URL. You keep it open — it updates within seconds as the conversation evolves. No app. No login. No friction.</p>
+
+    <div class="palette-registers">
+      <div class="palette-register">
+        <span class="register-label">City</span>
+        <div class="register-swatches">
+          <div class="swatch" style="background:#1e1e1e;"><span class="swatch-label">Carbon</span></div>
+          <div class="swatch" style="background:#2f2f2f;"><span class="swatch-label">Charcoal</span></div>
+          <div class="swatch" style="background:#4a5260;"><span class="swatch-label">Slate</span></div>
+          <div class="swatch" style="background:#5a7191;"><span class="swatch-label">Steel Blue</span></div>
+        </div>
+      </div>
+
+      <div class="palette-register">
+        <span class="register-label">Forest &amp; Valley</span>
+        <div class="register-swatches">
+          <div class="swatch" style="background:#3b2314;"><span class="swatch-label">Dark Oak</span></div>
+          <div class="swatch" style="background:#7a5230;"><span class="swatch-label">Tobacco</span></div>
+          <div class="swatch" style="background:#7a3f2d;"><span class="swatch-label">Redwood</span></div>
+          <div class="swatch" style="background:#b87d4b;"><span class="swatch-label">Caramel</span></div>
+        </div>
+      </div>
+
+      <div class="palette-register">
+        <span class="register-label">Coast</span>
+        <div class="register-swatches">
+          <div class="swatch" style="background:#1e3357;"><span class="swatch-label">Deep Navy</span></div>
+          <div class="swatch" style="background:#2d6b6b;"><span class="swatch-label">Teal</span></div>
+          <div class="swatch" style="background:#4a9090;"><span class="swatch-label">Aqua</span></div>
+          <div class="swatch" style="background:#7a8a8f;"><span class="swatch-label">Morro Grey</span></div>
+        </div>
+      </div>
+
+      <div class="palette-register">
+        <span class="register-label">Wine Country</span>
+        <div class="register-swatches">
+          <div class="swatch" style="background:#5c2d45;"><span class="swatch-label">Port</span></div>
+          <div class="swatch" style="background:#6b2d2d;"><span class="swatch-label">Burgundy</span></div>
+          <div class="swatch" style="background:#3d5c3a;"><span class="swatch-label">Augusta</span></div>
+          <div class="swatch" style="background:#b08040;"><span class="swatch-label">Aged Gold</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="palette-note">mens-style-coach-palette.vercel.app — live colour session opens during coaching when colour is in play.</p>
+  </div>
+</section>
+
+<!-- TRY SECTION -->
+<section id="try" class="try-section">
+  <div class="try-inner">
+    <span class="section-label">Try It</span>
+    <h2>Pick your situation. Take the prompt into Claude.</h2>
+    <p style="color: var(--warm-grey); font-size: 1.05rem; max-width: 520px; margin-bottom: 0.5rem;">Drop the mens-style-coach folder into a Claude project or run it in Claude Code. Select a starting scenario below — or bring your own.</p>
+
+    <div class="scenario-grid">
+      <button class="scenario" onclick="selectScenario(this, 'interview')">
+        <span class="scenario-tag">First Interview</span>
+        "I have a first interview at a San Francisco fintech firm. What do I wear?"
+      </button>
+      <button class="scenario" onclick="selectScenario(this, 'wedding')">
+        <span class="scenario-tag">Wedding — Group</span>
+        "My fiancée confirmed warm earth tones for our Sonoma wedding. What do my groomsmen wear?"
+      </button>
+      <button class="scenario" onclick="selectScenario(this, 'assessment')">
+        <span class="scenario-tag">Outfit Assessment</span>
+        "I'm wearing a navy suit, white shirt, black shoes to a law firm interview. Is this right?"
+      </button>
+      <button class="scenario" onclick="selectScenario(this, 'context')">
+        <span class="scenario-tag">Context Check</span>
+        "I'm helping plan a Jewish friend's vineyard wedding. What does the system flag for me?"
+      </button>
+    </div>
+
+    <div class="prompt-output" id="prompt-out">
+      <span id="prompt-text"></span>
+      <p class="prompt-copy-hint">Copy this into Claude after activating the Coach. The session opens with an intake menu — choose Demo to try without setup.</p>
+    </div>
+
+    <div style="margin-top: 2.5rem;">
+      <a href="https://github.com" class="btn-primary">Get the Folder on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-tagline">The California Standard — Men's Style Coach</p>
+  <div class="footer-rule"></div>
+  <p>Built for <a href="#">Clief Notes Weekly Competition #5</a> · Graham H. Reed · California, always.</p>
+</footer>
+
+<script>
+const sessions = {
+  1: {
+    exchanges: [
+      { who: 'marcus', text: '"I just accepted a director role at a Series B company. Board exposure starting week one. My wardrobe is joggers, hoodies, and maybe two dress shirts I bought for my cousin\'s wedding three years ago."' },
+      { who: 'graham', text: '"Let\'s see what we\'re working with. Tell me about those two shirts — what color, what fabric, do they still fit across the shoulders?"' },
+      { who: 'marcus', text: '"One white, one light blue. I think they\'re polyester. They fit okay."' },
+      { who: 'graham', text: '"Polyester holds wrinkles like a grudge. We\'ll replace those. But here\'s what I need to know first: what\'s the office like? Open plan, startup casual, or does this company have a lobby that takes itself seriously?"' },
+    ]
+  },
+  3: {
+    exchanges: [
+      { who: 'marcus', text: '"Board meeting in ten days. I bought a navy suit last week — sales guy said it was the right move. What do I wear with it?"' },
+      { who: 'graham', text: '"Good start. Navy is the right move. Now — does the suit fit across the chest and shoulders? That\'s the question before we talk about anything that goes with it."' },
+      { who: 'marcus', text: '"Fits fine I think. Maybe a little room in the jacket."' },
+      { who: 'graham', text: '"\'A little room\' in a jacket is how you look like you borrowed it. Get it taken in across the sides before that meeting. The tailor costs forty dollars. The impression costs nothing to fix now and everything to make later. White shirt, no pattern. Charcoal or silver tie, no novelty. Black Oxford cap-toes, polished. That\'s the board meeting. Clean, readable, no questions."' },
+    ]
+  },
+  6: {
+    exchanges: [
+      { who: 'marcus', text: '"Client dinners every other week now. I want to stand out a bit more — not in a weird way, just less invisible."' },
+      { who: 'graham', text: '"Tell me what you\'re wearing to these dinners right now."' },
+      { who: 'marcus', text: '"Navy suit, white shirt, same tie rotation."' },
+      { who: 'graham', text: '"You\'re dressed for a board meeting at a client dinner. Those are different rooms. Lose the tie. Try a white spread-collar shirt, no tie, navy suit — that alone shifts the read from \'corporate\' to \'confident.\' If the venue is casual enough: charcoal trousers, a coastal blue dress shirt, tan suede loafers. The color is where you become visible without announcing it."' },
+    ]
+  },
+  11: {
+    exchanges: [
+      { who: 'marcus', text: '"Vineyard wedding in Sonoma. My fiancée\'s confirmed warm earth tones for the whole aesthetic. I\'m thinking olive suit?"' },
+      { who: 'graham', text: '"Olive is the right instinct. This is Wine Country register — you want something that looks like it grew there. Linen or a linen-wool blend in olive or sage. White dress shirt or a soft cream, open collar. No tie. Tan leather belt and shoes — not black, not brown, tan. The groomsmen can pull from the same palette: tobacco, warm grey, camel. Nobody matching, everybody coherent."' },
+      { who: 'marcus', text: '"Should I do pocket square?"' },
+      { who: 'graham', text: '"Yes. White linen, flat fold. That\'s it. You\'re not trying to be interesting in a pocket square at your own wedding — you\'re trying to be the man she\'s marrying. The suit and the setting do the work."' },
+    ]
+  }
+};
+
+function showSession(num, el) {
+  document.querySelectorAll('.session-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+
+  const detail = document.getElementById('session-detail');
+  const content = document.getElementById('exchange-content');
+  const data = sessions[num];
+
+  content.innerHTML = data.exchanges.map(e =>
+    `<p><span class="exchange-speaker">${e.who === 'marcus' ? 'Marcus' : 'Graham'}</span><span class="${e.who}">${e.text}</span></p>`
+  ).join('');
+
+  detail.classList.add('visible');
+  detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+const prompts = {
+  interview: '"I have a first interview at a San Francisco fintech firm. What do I wear?"',
+  wedding: '"My fiancée confirmed warm earth tones for our Sonoma wedding. What do my groomsmen wear?"',
+  assessment: '"I\'m wearing a navy suit, white shirt, black shoes to a law firm interview. Is this right?"',
+  context: '"I\'m helping plan a Jewish friend\'s vineyard wedding. What does the system flag for me?"'
+};
+
+function selectScenario(el, key) {
+  document.querySelectorAll('.scenario').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  const out = document.getElementById('prompt-out');
+  document.getElementById('prompt-text').textContent = prompts[key];
+  out.classList.add('visible');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const style = document.createElement('style');
+  style.textContent = `
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  `;
+  document.head.appendChild(style);
+
+  const toObserve = [];
+  document.querySelectorAll('.hero-label, .hero h1, .hero-sub, .hero-actions').forEach(el => toObserve.push(el));
+  document.querySelectorAll('.metric').forEach(el => toObserve.push(el));
+  document.querySelectorAll('.section-label, .who-content h2, .who-content p, .who-card').forEach(el => toObserve.push(el));
+  document.querySelectorAll('.pull-stripe-inner blockquote, .pull-stripe-inner cite').forEach(el => toObserve.push(el));
+  document.querySelectorAll('.marcus-header, .session-card').forEach(el => toObserve.push(el));
+  document.querySelectorAll('.how-step').forEach(el => toObserve.push(el));
+  document.querySelectorAll('.palette-inner h2, .palette-inner p').forEach(el => toObserve.push(el));
+  document.querySelectorAll('.swatch').forEach(el => toObserve.push(el));
+  document.querySelectorAll('.try-inner h2, .try-inner p, .scenario').forEach(el => toObserve.push(el));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  toObserve.forEach((el, i) => {
+    el.classList.add('reveal');
+    if (el.classList.contains('swatch')) el.style.transitionDelay = (i % 16 * 40) + 'ms';
+    observer.observe(el);
+  });
+});
+</script>
+</body>
+</html>

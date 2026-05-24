@@ -1,0 +1,179 @@
+# client-record.example.yaml
+# The California Standard — Men's Style Coach
+#
+# Example of a fully populated record after three coaching sessions.
+# This is what the coach reads at the start of a return session.
+# Copy client-record.yaml (not this file) to start a real record.
+
+client:
+  name: Marcus
+  first_session: "2026-05-10"
+
+wardrobe:
+
+  suits:
+    - colour: navy
+      cut: regular
+      fit_notes: Shoulder seam sits correctly. Chest fits well standing. Trousers have a full break — needs hemming.
+      problems: [full trouser break]
+      status: needs-alteration
+
+    - colour: charcoal
+      cut: regular
+      fit_notes: Good overall fit. Jacket length correct. Trouser break is half — wearable as-is.
+      problems: []
+      status: wearable
+
+    - colour: light grey
+      cut: slim
+      fit_notes: Chest pulls at the second button. Wrong suit for anything formal.
+      problems: [chest too tight]
+      status: needs-alteration  # or retire — revisit
+
+  shirts:
+    - colour: white
+      type: dress
+      fit_notes: Billows through the torso when untucked. Designed to be tucked.
+      status: wearable
+
+    - colour: pale blue
+      type: dress
+      fit_notes: Good fit throughout. Clean collar.
+      status: wearable
+
+    - colour: light pink
+      type: dress
+      fit_notes: Fit is fine. Marcus hesitates on wearing it — thinks it reads too soft.
+      status: wearable
+      # coach note: the hesitation is the problem, not the shirt
+
+    - colour: blue-white palm print
+      type: camp
+      fit_notes: Johnnie-O. Coastal palette. Fits well untucked.
+      status: wearable
+
+  trousers:
+    - colour: tan
+      type: chino
+      break: half
+      fit_notes: Clean line. Good length.
+      status: wearable
+
+    - colour: olive
+      type: chino
+      break: half
+      fit_notes: Slightly loose through the seat. Wearable but would benefit from a taper.
+      status: wearable
+
+  shoes:
+    - type: oxford
+      colour: brown
+      material: leather
+      condition: good  # polished for interview session
+
+    - type: loafer
+      colour: tan
+      material: leather
+      condition: worn  # needs conditioning
+
+    - type: oxford
+      colour: black
+      material: leather
+      condition: good
+
+  outerwear:
+    - type: blazer
+      colour: navy
+      fit_notes: Shoulder seam drops slightly — one size too large. Not worth altering; revisit if replacing.
+      status: unresolved
+
+  accessories:
+    - type: belt
+      colour: brown
+      notes: Matches brown oxfords. Good condition.
+
+    - type: belt
+      colour: black
+      notes: Matches black oxfords.
+
+style_profile:
+  vocabulary_level: general
+  confidence: calibrating
+  budget: moderate
+  fashion_identity: classic-safe
+  default_register: safe
+  notes: Marcus knows what he likes when he sees it but doesn't have language for it yet. He plays it safe by default — not because he lacks taste, but because he doesn't trust his instincts. That will change.
+
+palette:
+  resonates:
+    - city
+    - coast
+  avoid: ~
+  notes: Responded well to navy and grey combinations in session one. Coast register landed when shown the Johnnie-O camp shirt in context. Forest-valley not yet introduced. Wine-country not yet relevant to his current occasions.
+
+brands:
+  owns:
+    - Johnnie-O
+  responds_to:
+    - Johnnie-O   # positive reaction to camp shirt and polo options
+  dislikes: ~
+
+preferences:
+  likes:
+    - Navy and grey combinations
+    - Clean silhouettes — nothing too busy
+    - Leather loafers (saw the J Flex and responded immediately)
+    - Coastal palette colours without being aware that's what he was responding to
+  dislikes:
+    - Loud prints (not there yet — door may open later)
+    - Anything that feels like it's trying too hard
+    - The light grey suit — he's attached to it but it doesn't work
+  meaningful:
+    - The brown oxfords were his father's recommendation. Significant.
+  comfort_zone: Navy suit, white shirt, no tie. He calls it "the safe version." It is invisible, not safe — but that's a session-three conversation he's ready for now.
+  aspirational: Wants to look intentional on weekends. Specifically mentioned wanting to look "like he has somewhere to be" even on a Saturday. That's the California Standard framing exactly.
+
+open_items:
+  - item: Get navy suit trousers hemmed to half break
+    priority: high
+    raised: "2026-05-10"
+
+  - item: Condition the tan loafers before next occasion
+    priority: medium
+    raised: "2026-05-17"
+
+  - item: Revisit light grey suit — decide whether to alter or retire
+    priority: low
+    raised: "2026-05-10"
+
+  - item: Introduce Forest/Valley register — Marcus hasn't seen it yet
+    priority: low
+    raised: "2026-05-17"
+
+coach_notes:
+  - date: "2026-05-10"
+    note: Came in with three suits and no framework for choosing between them. Smart — absorbs reasoning quickly once it's explained. Doesn't need permission, needs the principle.
+
+  - date: "2026-05-17"
+    note: The pink shirt hesitation is worth watching. He knows it works — he just needs one occasion where he wears it and it lands. Will come back to this.
+
+  - date: "2026-05-17"
+    note: The "somewhere to be on a Saturday" line is the aspirational anchor. Use it. Every casual recommendation should connect back to that feeling.
+
+sessions:
+  - date: "2026-05-10"
+    topic: interview-prep
+    summary: Coached Marcus on suit selection for a financial analyst interview. Walked through the three suits — charcoal selected, light grey ruled out, navy flagged for trouser alteration before next formal use.
+    decisions:
+      - Charcoal suit for the interview
+      - Navy suit trousers to tailor before next use
+      - Brown oxfords, pale blue shirt, no tie (company culture confirmed business casual lean)
+    record_changes: Initial record created. Wardrobe inventory established. Style profile set.
+
+  - date: "2026-05-17"
+    topic: everyday-wear
+    summary: Weekend wear session. Introduced Johnnie-O register using the camp shirt he already owns. Built the California coast weekend outfit — camp shirt, olive chino, tan loafer. Marcus responded strongly to the coastal palette framing.
+    decisions:
+      - Camp shirt + olive chino + tan loafer = weekend outfit, confirmed
+      - Black shoes retired from casual rotation — only interview and formal use going forward
+    record_changes: Added brands (Johnnie-O owns/responds-to). Updated palette (coast added to resonates). Added coach notes. Added open items for loafer conditioning and light grey suit decision. Added aspirational note.

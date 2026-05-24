@@ -1,0 +1,86 @@
+session_id: "00000006-0000-0000-0000-000000000001"
+client_id: "00000000-0000-0000-0000-000000000001"
+created_at: "2026-03-26T18:30:00Z"
+occasion: "pocket square review — color hierarchy lesson"
+is_persistent: true
+
+intake:
+  input_type: "text"
+  intent: "color_check"
+  context_signals: ["accessories_expansion", "pocket_square_collection", "color_question", "wants_rules"]
+  photo_included: false
+  original_input: "I bought a pocket square set. I have: white linen, ivory silk, burgundy, navy, light green, and orange. I want to know which ones I'm allowed to use and when. Give me the rules."
+
+coach:
+  route_to: ["3-style-assessor", "6-color-specialist"]
+  synthesis_notes: "He asked for rules. Give him rules. The pocket square question is also a color hierarchy lesson — use it to establish the principle that accessories earn their complexity after the garment register is stable. White linen is the foundation. Burgundy works with what he has. Navy is context-dependent. Green and orange are held in reserve. This is also an opportunity to teach pattern hierarchy: pocket square should not match the tie, it should relate to it."
+
+context_guardian:
+  constraint_flags: []
+  faux_pas_risks: ["pocket_square_matching_tie_exactly — looks_like_a_set_not_a_choice", "high_contrast_accessory_before_solid_register_is_established"]
+  regional_adjustments: []
+  override_required: false
+  override_notes: ~
+
+photo_analyst:
+  image_type: ~
+  fit_signals: []
+  color_palette: []
+  occasion_signals: []
+  assessment_notes: ~
+
+style_assessor:
+  fit_verdict: ~
+  fit_issues: []
+  color_verdict: "works"
+  color_notes: "White linen: always correct, flat fold, no context restrictions. Burgundy: correct with navy suit, TV fold or flat fold, do not pair with burgundy tie. Navy: context-dependent, formal settings only, flat fold preferred. Light green: on hold — not wrong in principle but no supporting inventory yet. Orange: on hold — requires a wardrobe palette it can anchor to, which does not exist yet."
+  occasion_verdict: ~
+  occasion_notes: ~
+  recommendations: ["white linen flat fold — deploy in any professional context, always correct", "burgundy TV fold — pairs with navy suit and white or light blue shirt, do not pair with burgundy tie (too close)", "navy flat fold — board room and formal dinner contexts only, pairs with charcoal when that arrives", "light green and orange: held in reserve pending wardrobe expansion — file them, do not deploy yet"]
+  primary_action: "White and burgundy are your working set. Those two cover 90% of your contexts and both are correct for your current inventory. The others stay in the drawer until the wardrobe earns them."
+
+wardrobe:
+  items_referenced: ["navy suit", "white dress shirt", "light blue dress shirt", "burgundy tie"]
+  items_added:
+    - type: "pocket square"
+      colour: "white linen"
+      notes: "flat fold — cleared for all professional contexts"
+    - type: "pocket square"
+      colour: "burgundy"
+      notes: "TV fold — cleared for navy suit, not with burgundy tie"
+    - type: "pocket square"
+      colour: "light green"
+      notes: "held in reserve — not yet cleared for deployment"
+    - type: "pocket square"
+      colour: "orange"
+      notes: "held in reserve — not yet cleared for deployment"
+  items_updated: []
+
+color_specialist:
+  palette_session_id: ~
+  confirmed_palette: ["white", "burgundy"]
+
+wedding_spec:
+  spec_type: ~
+  aesthetic_spec: ~
+  outfit_verdict: ~
+  verdict_notes: ~
+
+narrative: "He asked for rules and that's what he got. The format worked well for him — clear conditions, clear deployability status. The key teaching moment was the pattern hierarchy: the pocket square should not match the tie, it should relate to it. He asked why. Explained: matching looks like you bought a set, relating looks like you made a choice. He understood this immediately and filed it as a principle, not just a rule. The light green and orange question: he pushed back on 'held in reserve.' Asked what they were waiting for. Gave him the honest answer — they're waiting for a wardrobe palette they can anchor to. Right now everything you own is navy, white, and burgundy. Adding light green is a variable with nothing to connect to. When the charcoal suit arrives, when you have grey trousers, the green has something to talk to. He accepted this and wrote 'green pocket square — pending charcoal + grey' in his phone. He is keeping a style inventory in his phone. This was not suggested to him. He built it himself."
+
+trail:
+  - specialist: "coach"
+    timestamp: "2026-03-26T18:30:00Z"
+    action: "created"
+    confidence_delta: 0.9
+    notes: "Pocket square review — color hierarchy lesson"
+  - specialist: "style-assessor"
+    timestamp: "2026-03-26T18:31:00Z"
+    action: "created"
+    confidence_delta: 0.9
+    notes: "White and burgundy cleared, navy context-limited, green/orange held in reserve"
+  - specialist: "color-specialist"
+    timestamp: "2026-03-26T18:32:00Z"
+    action: "reviewed"
+    confidence_delta: 0.05
+    notes: "Confirmed palette for current inventory: white and burgundy as working pair"

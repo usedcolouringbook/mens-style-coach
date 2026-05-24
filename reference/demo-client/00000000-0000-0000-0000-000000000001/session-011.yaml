@@ -1,0 +1,122 @@
+session_id: "00000011-0000-0000-0000-000000000001"
+client_id: "00000000-0000-0000-0000-000000000001"
+created_at: "2026-05-21T14:30:00Z"
+occasion: "own wedding planning - groom's side outfit design with host aesthetic spec"
+is_persistent: true
+
+intake:
+  input_type: "text"
+  intent: "wedding_spec"
+  context_signals: ["own_wedding", "groom", "sonoma_vineyard", "host_aesthetic_spec_provided"]
+  photo_included: false
+  original_input: "I'm getting married in Sonoma next month. My fiancée wants warm earth tones for the wedding party - tobacco, camel, olive, cream. No black or bright colors. I have a charcoal suit and olive linen suit from my existing wardrobe. What should the groomsmen wear?"
+
+coach:
+  route_to: ["5-wedding-spec"]
+  synthesis_notes: "Host aesthetic spec received - warm earth tones (Wine Country palette). Client is the groom, asking about groomsmen outfits. Needs to evaluate existing wardrobe against spec and build recommendations for wedding party cohesion."
+
+context_guardian:
+  constraint_flags: []
+  faux_pas_risks: []
+  regional_adjustments: []
+  override_required: false
+  override_notes: ~
+
+photo_analyst:
+  image_type: ~
+  fit_signals: []
+  color_palette: []
+  occasion_signals: []
+  assessment_notes: ~
+
+style_assessor:
+  fit_verdict: ~
+  fit_issues: []
+  color_verdict: ~
+  color_notes: ~
+  occasion_verdict: ~
+  occasion_notes: ~
+  recommendations: []
+  primary_action: ~
+
+wardrobe:
+  items_referenced:
+    - "charcoal suit"
+    - "olive linen suit"
+  items_added: []
+  items_updated: []
+
+color_specialist:
+  palette_session_id: ~
+  confirmed_palette: []
+
+wedding_spec:
+  spec_type: intake
+  aesthetic_spec:
+    palette_register: "Wine Country"
+    formality_level: "garden"
+    palette_colors:
+      - "tobacco"
+      - "camel"
+      - "olive"
+      - "cream"
+    hard_rules:
+      - "Warm earth tones only for wedding party"
+      - "No black or bright colors"
+      - "Photographically appropriate colors (no white-on-white, no colors that blend with background)"
+    exclusions:
+      - "black tie"
+      - "black shoes"
+      - "neon colors"
+      - "loud patterns"
+  wedding_party_roles:
+    groom: 
+      current_items:
+        - type: "suit"
+          colour: "charcoal"
+          fits_spec: false
+          reason: "charcoal is City register, not Wine Country - needs adjustment"
+        - type: "suit"
+          colour: "olive linen"
+          fits_spec: true
+          reason: "olive fits Wine Country palette perfectly"
+      recommendations:
+        - item: "olive linen suit for groom"
+          status: "ready to wear"
+          notes: "Perfect for Sonoma garden wedding - photographs beautifully in warm light"
+        - item: "tobacco wool suit (alternative)"
+          status: "purchase recommended"
+          notes: "If olive isn't available, tobacco suit is excellent alternative for Wine Country"
+    groomsmen:
+      current_items: null
+      recommendations:
+        - item: "olive or camel suits"
+          status: "purchase recommended"
+          notes: "Olive best match for spec, camel works as secondary option"
+        - item: "cream or ivory dress shirts"
+          status: "purchase recommended"
+          notes: "Pairs with both olive and camel, photographs well in garden light"
+        - item: "brown leather shoes (oxfords or derbies)"
+          status: "purchase recommended"
+          notes: "Must avoid black shoes for this palette"
+        - item: "tobacco or olive ties"
+          status: "purchase recommended"
+          notes: "Tie adds cohesion, avoids looking like regular suits"
+  outfit_verdict: ~
+  verdict_notes: ~
+  adjustment_required: ~
+confidence: 0.95
+trail:
+  - specialist: "coach"
+    timestamp: "2026-05-21T14:30:00Z"
+    action: "created"
+    confidence_delta: 0.9
+    notes: "Initial intake - wedding planning, host aesthetic spec received, groom's side"
+  - specialist: "wedding-spec"
+    timestamp: "2026-05-21T14:30:30Z"
+    action: "created"
+    confidence_delta: 0.95
+    notes: "Aesthetic spec intake - Wine Country palette, garden formality, groom's wardrobe checked"
+
+narrative: "Wedding planning session. Client is the groom planning his own Sonoma vineyard wedding. Fiancée provided clear aesthetic spec: warm earth tones (tobacco, camel, olive, cream) with no black or bright colors. Client has charcoal suit (City register, doesn't fit spec) and olive linen suit (perfect for spec). Reviewed wedding party roles - groom, groomsmen. Groom's olive linen suit passes spec; charcoal needs adjustment. Recommended olive as primary choice for groom, tobacco as alternative if needed. For groomsmen: olive or camel suits with cream shirts and brown shoes. Key photographic considerations - no white-on-white, colors must contrast with Sonoma vineyard background. Client understood the constraints and asked about specific fabric recommendations for Sonoma weather (linen acceptable, wool for cooler hours). Next step: build shopping brief for groomsmen and finalize groom's outfit."
+

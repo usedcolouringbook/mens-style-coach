@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "style-coach-palette": {
+      "type": "url",
+      "url": "https://mens-style-coach-palette.vercel.app/api/mcp"
+    }
+  }
+}

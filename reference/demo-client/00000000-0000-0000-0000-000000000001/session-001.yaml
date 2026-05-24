@@ -1,0 +1,86 @@
+session_id: "00000001-0000-0000-0000-000000000001"
+client_id: "00000000-0000-0000-0000-000000000001"
+created_at: "2026-01-15T18:30:00Z"
+occasion: "new job starts in 3 weeks — needs professional wardrobe from scratch"
+is_persistent: true
+
+intake:
+  input_type: "text"
+  intent: "outfit_build"
+  context_signals: ["new_job", "board_member_exposure", "client_meetings", "SF_tech_company", "currently_owns_almost_nothing_workable"]
+  photo_included: false
+  original_input: "I start a new job in 3 weeks. Director of Engineering. I'll be in meetings with board members and clients. I own joggers, hoodies, some chinos from 2017, and a blazer I bought for a friend's wedding. I need help. I don't know where to start and I don't want to overthink this."
+
+coach:
+  route_to: ["1-context-guardian", "3-style-assessor"]
+  synthesis_notes: "Full wardrobe audit required. Client has near-zero professional wardrobe. Context: SF tech company with genuine executive exposure — not dress-down startup culture. The blazer from the wedding is likely orphaned (no matching trousers). Chinos from 2017 unknown condition. Primary goal: build a shopping brief he can execute in 2 weeks."
+
+context_guardian:
+  constraint_flags: ["SF_tech_culture_does_not_mean_no_dress_code_at_executive_level", "board_and_client_exposure_requires_elevated_register"]
+  faux_pas_risks: ["assuming_tech_casual_is_acceptable_for_board_rooms", "orphaned_blazer_worn_as_suit_jacket"]
+  regional_adjustments: ["SF_city_palette_appropriate — navy_charcoal_grey_anchors", "relaxed_collar_acceptable_in_tech_but_not_without_trousers_that_match"]
+  override_required: true
+  override_notes: "Standard tech-casual recommendation does not apply. This client has explicit board and client exposure from day one. Dress for the most formal context in the rotation, not the median."
+
+photo_analyst:
+  image_type: ~
+  fit_signals: []
+  color_palette: []
+  occasion_signals: []
+  assessment_notes: ~
+
+style_assessor:
+  fit_verdict: "fail"
+  fit_issues: ["blazer is orphaned — no matching trousers, cannot be worn as a suit", "chinos from 2017 condition unknown but likely worn", "no dress shirts on record", "no dress shoes on record", "joggers present — not deployable in any professional context"]
+  color_verdict: "wrong"
+  color_notes: "No professional color palette present. Athletic grey and navy are not the same as professional grey and navy."
+  occasion_verdict: "wrong"
+  occasion_notes: "Current wardrobe is not appropriate for any of the stated contexts: board meetings, client meetings, executive-level business. Zero deployable items confirmed."
+  recommendations: ["navy suit — one piece, slim or regular cut, SuitSupply or similar mid-range", "two white dress shirts to start — cotton, proper collar", "brown cap-toe oxford shoes — the professional foundation", "solid burgundy tie — entry-level pattern, universally correct", "brown leather belt matching the shoes"]
+  primary_action: "Build and execute a shopping brief this week. You need a navy suit, two dress shirts, dress shoes, a belt, and one tie. Budget $600-900 all in at mid-range. That gets you to day one."
+
+wardrobe:
+  items_referenced: []
+  items_added:
+    - type: "blazer"
+      colour: "unknown (wedding blazer)"
+      notes: "orphaned — no matching trousers. Held but not deployable professionally."
+    - type: "chino"
+      colour: "unknown"
+      notes: "2017 chinos, condition unverified. Possible casual use only."
+    - type: "other"
+      colour: "grey"
+      notes: "joggers x3 — retired from professional use. Client was informed directly."
+    - type: "other"
+      colour: "various"
+      notes: "hoodies and athletic shirts — casual only. Not catalogued further."
+  items_updated: []
+
+color_specialist:
+  palette_session_id: ~
+  confirmed_palette: []
+
+wedding_spec:
+  spec_type: ~
+  aesthetic_spec: ~
+  outfit_verdict: ~
+  verdict_notes: ~
+
+narrative: "First session. He came in defensive — wanted a 'uniform he could just deploy' and was clear he didn't want to think about this more than necessary. That framing actually helped: worked with it, not against it. The audit landed hard. He genuinely didn't know that a blazer without matching trousers wasn't a suit. The word 'fail' as a verdict stopped him. He sat with it for a moment, then asked: 'so none of it works?' Correct. None of it. He processed this like a systems problem — the current stack is incompatible, needs a fresh install. Shopping brief built and handed off. He asked three clarifying questions about the suit: slim vs regular cut, where to buy, and whether he could return it if it didn't fit. Answered all three directly. He left with a list and a budget. Seemed relieved to have parameters."
+
+trail:
+  - specialist: "coach"
+    timestamp: "2026-01-15T18:30:00Z"
+    action: "created"
+    confidence_delta: 0.9
+    notes: "Initial intake — full audit, zero professional wardrobe confirmed"
+  - specialist: "context-guardian"
+    timestamp: "2026-01-15T18:31:00Z"
+    action: "reviewed"
+    confidence_delta: 0.15
+    notes: "Override required — SF tech culture does not exempt executive-level register"
+  - specialist: "style-assessor"
+    timestamp: "2026-01-15T18:32:00Z"
+    action: "created"
+    confidence_delta: 0.9
+    notes: "Fit=fail, color=wrong, occasion=wrong — shopping brief issued"

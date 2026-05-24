@@ -1,0 +1,89 @@
+session_id: "00000008-0000-0000-0000-000000000001"
+client_id: "00000000-0000-0000-0000-000000000001"
+created_at: "2026-04-23T18:30:00Z"
+occasion: "capsule 2 build — social and smart casual register"
+is_persistent: true
+
+intake:
+  input_type: "text"
+  intent: "outfit_build"
+  context_signals: ["friend_wedding_upcoming", "couple_events", "social_register", "smart_casual_unknown", "wants_same_capsule_logic"]
+  photo_included: false
+  original_input: "Friend's wedding next month. Garden party, semi-formal. Also my girlfriend and I are doing more things together — couple dinners, events, stuff where I can't wear a suit but I also can't wear joggers. I want the same kind of list you gave me for work. What's the social stack."
+
+coach:
+  route_to: ["1-context-guardian", "3-style-assessor", "4-wardrobe-memory"]
+  synthesis_notes: "Smart casual capsule. This is a different register than executive — the failure mode is different too. For work he risked underdressing; for social contexts he risks overdressing (showing up to a garden party in a navy suit is a miscalibration). The anchor pieces: unstructured blazer, quality trousers that aren't suit trousers, OCBD shirts, loafers. He has black chinos from early inventory. Build from that. Garden wedding semi-formal: blazer + grey flannel trousers + OCBD + loafers is correct."
+
+context_guardian:
+  constraint_flags: ["semi_formal_wedding_does_not_mean_suit — garden_party_register_is_distinct", "couple_events_vary_widely — give_him_a_principle_not_just_a_list"]
+  faux_pas_risks: ["wearing_business_suit_to_garden_wedding — overdressed_and_wrong_register", "wearing_chinos_and_a_t-shirt_to_semi-formal_occasion"]
+  regional_adjustments: ["garden_party_semi-formal — CA_outdoor_context_warrants_lighter_fabrics"]
+  override_required: false
+  override_notes: ~
+
+photo_analyst:
+  image_type: ~
+  fit_signals: []
+  color_palette: []
+  occasion_signals: []
+  assessment_notes: ~
+
+style_assessor:
+  fit_verdict: "pass"
+  fit_issues: []
+  color_verdict: "works"
+  color_notes: "Current wardrobe has smart casual starting points: black chinos are deployable. Gap items are about register, not color. Linen and flannel add seasonal and contextual range."
+  occasion_verdict: "appropriate"
+  occasion_notes: "Once gap items are in place, client covers garden wedding, couple dinners, and smart casual social range without borrowing from the executive capsule."
+  recommendations: ["ANCHOR PIECE: unstructured navy blazer — the single item that bridges the two capsules without belonging to either. Pairs with grey trousers, navy chinos, or chinos. Gives structure without formality.", "grey flannel trousers — the smart casual dress trouser. Not suit trousers. These go with blazer or alone.", "navy chinos — lighter register than grey flannel, summer and casual evening", "white Oxford cloth OCBD — the smart casual shirt. Softer collar, slightly relaxed, not a dress shirt.", "navy OCBD — pairs with grey trousers for a tonal but not matched look", "tan suede loafers — the smart casual shoe. Pairs with grey flannel and navy chinos. Do not wear with suits.", "GARDEN WEDDING OUTFIT: unstructured navy blazer + grey flannel trousers + white OCBD + tan suede loafers. Correct register, weather-appropriate, not a suit."]
+  primary_action: "Four to five pieces close the social capsule. Unstructured blazer is the priority purchase — it's the most versatile piece you don't own. Budget $200-300. The trousers and shirts are under $200 combined."
+
+wardrobe:
+  items_referenced: ["black chinos", "navy chinos"]
+  items_added:
+    - type: "blazer"
+      colour: "navy unstructured"
+      notes: "smart casual anchor — bridges executive and social registers"
+    - type: "trousers"
+      colour: "grey flannel"
+      notes: "smart casual dress trouser — not suit trousers"
+    - type: "shirt"
+      colour: "white OCBD"
+      notes: "Oxford cloth, soft collar — smart casual shirt register"
+    - type: "shirt"
+      colour: "navy OCBD"
+      notes: "tonal pairing with grey flannel trousers"
+    - type: "loafer"
+      colour: "tan suede"
+      notes: "smart casual anchor shoe — not for suits"
+  items_updated: []
+
+color_specialist:
+  palette_session_id: ~
+  confirmed_palette: []
+
+wedding_spec:
+  spec_type: ~
+  aesthetic_spec: ~
+  outfit_verdict: ~
+  verdict_notes: ~
+
+narrative: "The second capsule session. He came in wanting the same systematic output as session 7 and that's what he got. The key teaching moment was the register distinction: the failure mode for social dressing is different from professional dressing. For work, the risk is underdressing. For social, the risk is overdressing — or more precisely, wearing the wrong register. He asked: 'why can't I just wear the navy suit to the garden wedding?' Explained: a suit at a garden party says you don't know what a garden party is. The clothes are correct, the context-reading is wrong. He processed this and asked the right follow-up: 'so the blazer and trousers look like I tried, but correctly.' Yes. Exactly that. He responded well to the unstructured blazer concept — the idea that one piece can carry multiple registers depending on what it's paired with. He said 'it's like a configurable component, the behavior changes based on the props you pass it.' Filed this. He left with a shopping list and the garden wedding outfit confirmed. Also asked: 'is this the last capsule?' Told him: these two cover about 85% of his life. When he gets to black tie, we'll add a third. He seemed satisfied with 85%."
+
+trail:
+  - specialist: "coach"
+    timestamp: "2026-04-23T18:30:00Z"
+    action: "created"
+    confidence_delta: 0.95
+    notes: "Capsule 2 build — social and smart casual. Client fully engaged, applying capsule logic independently."
+  - specialist: "context-guardian"
+    timestamp: "2026-04-23T18:31:00Z"
+    action: "reviewed"
+    confidence_delta: 0.1
+    notes: "Register distinction established — garden party semi-formal is not a suit context"
+  - specialist: "style-assessor"
+    timestamp: "2026-04-23T18:32:00Z"
+    action: "created"
+    confidence_delta: 0.95
+    notes: "Social capsule mapped — unstructured blazer as anchor piece, garden wedding outfit confirmed"

@@ -1,0 +1,84 @@
+session_id: "00000010-0000-0000-0000-000000000001"
+client_id: "00000000-0000-0000-0000-000000000001"
+created_at: "2026-05-20T17:30:00Z"
+occasion: "proposal outfit + wedding aesthetic intake"
+is_persistent: true
+
+intake:
+  input_type: "text"
+  intent: "occasion_advice"
+  context_signals: ["proposal", "evening_restaurant", "high_emotional_stakes", "wedding_planning", "partner_involved", "groom_perspective"]
+  photo_included: false
+  original_input: "Two things. First: I'm proposing next weekend. Private dinner, nice restaurant, just the two of us. I want to look right for it — not like I'm going to work, not like I'm trying too hard, just right. Second: apparently I'm now 'the person who knows about clothes' so my girlfriend wants me involved in planning what everyone wears to our wedding. She has ideas. I have no idea how to start that conversation."
+
+coach:
+  route_to: ["1-context-guardian", "3-style-assessor", "4-wardrobe-memory", "5-wedding-spec"]
+  synthesis_notes: "Two parallel tracks this session. Track 1: proposal outfit — this is high emotional stakes, the register is elevated personal rather than professional. He should not look like he's going to work. Charcoal suit without a tie is the move: elevated, intentional, personal. Track 2: wedding spec intake — he's been pulled in as the person with style knowledge, which is accurate. Need to begin the wedding aesthetic intake with him acting as proxy for the couple. Key question: what does she want the day to feel like? That drives everything else."
+
+context_guardian:
+  constraint_flags: ["proposal_is_personal_not_professional — suit_without_tie_signals_elevated_personal_not_work", "wedding_planning_requires_partners_vision_first — his_input_is_coordination_not_direction"]
+  faux_pas_risks: ["wearing_navy_suit_to_proposal — reads_as_work_meeting", "burgundy_tie_at_proposal — too_familiar_professional_signal", "overriding_partner_vision_in_wedding_planning"]
+  regional_adjustments: []
+  override_required: false
+  override_notes: ~
+
+photo_analyst:
+  image_type: ~
+  fit_signals: []
+  color_palette: []
+  occasion_signals: []
+  assessment_notes: ~
+
+style_assessor:
+  fit_verdict: "pass"
+  fit_issues: []
+  color_verdict: "works"
+  color_notes: "Charcoal suit, white shirt, no tie — the proposal register. Elevated without being stiff. The absence of a tie is intentional: it says I dressed for you, not for a meeting."
+  occasion_verdict: "appropriate"
+  occasion_notes: "Private dinner, proposal context, nice restaurant. Charcoal suit without tie is correctly calibrated — elevated personal register, not professional. Brown oxfords rather than black for warmth."
+  recommendations: ["charcoal suit — the second pillar finally gets a non-professional context", "white dress shirt — open collar, no tie", "brown cap-toe oxfords — warmer register than black for this context", "no pocket square — clean is correct here, nothing that competes with the moment", "no tie — this is the rule. The absence is the message."]
+  primary_action: "Charcoal suit, white shirt, open collar, brown oxfords, no accessories. You are not going to work. You are not performing. You are showing up as someone who understood what tonight is."
+
+wardrobe:
+  items_referenced: ["charcoal suit", "white dress shirt", "brown oxfords"]
+  items_added: []
+  items_updated: []
+
+color_specialist:
+  palette_session_id: ~
+  confirmed_palette: []
+
+wedding_spec:
+  spec_type: "intake"
+  aesthetic_spec:
+    palette_register: ~
+    formality_level: ~
+    palette_colors: []
+    hard_rules: ["partner_vision_must_come_first — client_is_coordinator_not_director"]
+    exclusions: []
+  outfit_verdict: ~
+  verdict_notes: "Wedding spec intake initiated. Aesthetic not yet established — pending partner's vision conversation. Client instructed to ask: what do you want the day to feel like? That answer drives the palette, the formality, and every outfit decision downstream. Follow-up session required once vision is established."
+
+narrative: "The proposal session. The most important session so far and the one that showed how far he'd come. He came in with two questions that required completely different kinds of answers, and he handled both correctly. On the proposal outfit: he'd already ruled out the navy suit on his own. Said: 'the navy suit is for work, that's not right for this.' Correct. Confirmed the charcoal, white shirt, no tie. He asked: 'is no tie weird for a nice restaurant?' Explained the distinction — the absence of a tie in a professional context reads as casual. In a personal context, it reads as intentional. He chose this for her, not for a client. The difference is visible. He sat with this and said: 'okay. I get it.' That's new. Two months ago he was asking for rules because he didn't trust his own read. Now he's asking for confirmation because he wants to make sure he's right. The knowledge has moved from external to internal. On the wedding spec: he was transparent about being out of his depth. Said: 'I know clothes but I don't know how weddings work.' Gave him the one principle that unlocks everything: ask her what she wants the day to feel like. Not what colors, not what formality. What feeling. Everything else derives from that answer. He wrote it down verbatim. Session ended with the wedding aesthetic TBD — this is a follow-up session. But he knows how to start the conversation. That's the whole job."
+
+trail:
+  - specialist: "coach"
+    timestamp: "2026-05-20T17:30:00Z"
+    action: "created"
+    confidence_delta: 0.95
+    notes: "Proposal prep and wedding spec intake — dual-track session"
+  - specialist: "context-guardian"
+    timestamp: "2026-05-20T17:31:00Z"
+    action: "reviewed"
+    confidence_delta: 0.1
+    notes: "Proposal register confirmed — personal not professional. Wedding spec awaits partner vision."
+  - specialist: "style-assessor"
+    timestamp: "2026-05-20T17:32:00Z"
+    action: "created"
+    confidence_delta: 0.95
+    notes: "Proposal outfit confirmed — charcoal, white, open collar, brown oxfords, no accessories"
+  - specialist: "wedding-spec"
+    timestamp: "2026-05-20T17:33:00Z"
+    action: "created"
+    confidence_delta: 0.5
+    notes: "Intake initiated — aesthetic pending partner vision. Follow-up session required."

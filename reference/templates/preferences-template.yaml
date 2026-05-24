@@ -1,0 +1,94 @@
+# Preferences Template — Mens Style Coach Persistence System
+# Accumulated structured profile across sessions (replaces client-record.yaml).
+# Client name removed — replaced by client_id (UUID, not PII).
+# Coach_notes section removed — narrative goes to narrative-master.md.
+# Sessions section becomes a lightweight index (uuid + date + topic only).
+#
+# Full schema mirrors old client-record.yaml with these changes:
+# - client.name → removed (replaced by client_id in folder path)
+# - coach_notes → removed (narrative goes to narrative-master.md)
+# - sessions → simplified index: uuid, date, topic only
+
+client:
+  client_id: ~
+  first_session: ~
+
+wardrobe:
+
+  suits:
+    # - colour:
+    #   cut:              # slim | regular | relaxed | unknown
+    #   fit_notes:
+    #   problems:         # list — e.g. [shoulder seam drops, chest billows]
+    #   status:           # wearable | needs-alteration | unresolved
+
+  shirts:
+    # - colour:
+    #   type:             # dress | casual | flannel | camp | polo | henley
+    #   fit_notes:
+    #   status:           # wearable | needs-alteration | unresolved
+
+  trousers:
+    # - colour:
+    #   type:             # suit-trouser | chino | denim | dress | linen
+    #   break:            # full | half | no-break | unresolved
+    #   fit_notes:
+    #   status:           # wearable | needs-alteration | unresolved
+
+  shoes:
+    # - type:             # oxford | loafer | derby | chelsea | boot | other
+    #   colour:
+    #   material:         # leather | suede | canvas | other
+    #   condition:        # good | worn | needs-polish | unresolved
+
+  outerwear:
+    # - type:             # blazer | sport-coat | jacket | overcoat | vest
+    #   colour:
+    #   fit_notes:
+    #   status:           # wearable | needs-alteration | unresolved
+
+  accessories:
+    # - type:             # belt | tie | pocket-square | watch | hat | other
+    #   colour:
+    #   notes:
+
+style_profile:
+  vocabulary_level: ~     # general | informed | technical
+  confidence: ~           # uncertain | calibrating | instincts | experienced
+  budget: ~               # limited | moderate | open | not-stated
+  fashion_identity: ~     # blank-slate | classic-safe | building | developed
+  default_register: ~     # safe | building | ceiling-ready
+  notes: ~                # OPTIONAL — any profile nuance not captured above
+
+palette:
+  resonates: ~
+  avoid: ~
+  notes: ~  # OPTIONAL
+  confirmed_palettes:
+    # - session_date: YYYY-MM-DD
+    #   occasion:     # e.g. "Wedding Day", "Interview", "Everyday"
+    #   colors:
+    #     - hex: "#9A6B4B"
+    #       anchor: "Cognac"
+
+brands:
+  owns: ~           # confirmed brand names from wardrobe
+  responds_to: ~    # positive reactions during coaching
+  dislikes: ~       # explicit rejections
+
+preferences:
+  likes: ~              # colours, textures, silhouettes, fabrics, feels
+  dislikes: ~           # anything pushed back on
+  meaningful: ~         # pieces or styles with personal or emotional weight
+  comfort_zone: ~       # OPTIONAL — where he feels safe, described plainly
+  aspirational: ~       # OPTIONAL — where he wants to get to, if stated
+
+open_items:
+  # - item:
+  #   priority:     # high | medium | low
+  #   raised:       # YYYY-MM-DD
+
+sessions:
+  # - session_uuid: ~
+  #   date: YYYY-MM-DD
+  #   topic:        # interview-prep | formal-event | everyday-wear | photo-review | general

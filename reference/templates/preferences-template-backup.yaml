@@ -1,0 +1,141 @@
+# client-record.yaml
+# The California Standard — Men's Style Coach
+#
+# One file per client. Lives in the Claude project alongside the coach folder.
+# Run validate-client-record.py after every session update.
+#
+# REQUIRED fields must be populated before the coach reads this record.
+# OPTIONAL fields are filled as they are established — never fabricated.
+# Append-only fields (sessions, coach_notes) are never edited or removed.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CLIENT
+# ─────────────────────────────────────────────────────────────────────────────
+
+client:
+  name:             # REQUIRED — first name or handle
+  first_session:    # REQUIRED — YYYY-MM-DD
+
+# ─────────────────────────────────────────────────────────────────────────────
+# WARDROBE INVENTORY
+# Only confirmed pieces. Do not infer or assume.
+# Each item carries its own fit notes and status.
+# ─────────────────────────────────────────────────────────────────────────────
+
+wardrobe:
+
+  suits: ~
+    # - colour:
+    #   cut:              # slim | regular | relaxed | unknown
+    #   fit_notes:
+    #   problems:         # list — e.g. [shoulder seam drops, chest billows]
+    #   status:           # wearable | needs-alteration | unresolved
+
+  shirts: ~
+    # - colour:
+    #   type:             # dress | casual | flannel | camp | polo | henley
+    #   fit_notes:
+    #   status:           # wearable | needs-alteration | unresolved
+
+  trousers: ~
+    # - colour:
+    #   type:             # suit-trouser | chino | denim | dress | linen
+    #   break:            # full | half | no-break | unresolved
+    #   fit_notes:
+    #   status:           # wearable | needs-alteration | unresolved
+
+  shoes: ~
+    # - type:             # oxford | loafer | derby | chelsea | boot | other
+    #   colour:
+    #   material:         # leather | suede | canvas | other
+    #   condition:        # good | worn | needs-polish | unresolved
+
+  outerwear: ~
+    # - type:             # blazer | sport-coat | jacket | overcoat | vest
+    #   colour:
+    #   fit_notes:
+    #   status:           # wearable | needs-alteration | unresolved
+
+  accessories: ~
+    # - type:             # belt | tie | pocket-square | watch | hat | other
+    #   colour:
+    #   notes:
+
+# ─────────────────────────────────────────────────────────────────────────────
+# STYLE PROFILE
+# Calibrated from coaching — updated as understanding improves.
+# ─────────────────────────────────────────────────────────────────────────────
+
+style_profile:
+  vocabulary_level:     # REQUIRED — general | informed | technical
+  confidence:           # REQUIRED — uncertain | calibrating | instincts | experienced
+  budget:               # REQUIRED — limited | moderate | open | not-stated
+  fashion_identity:     # REQUIRED — blank-slate | classic-safe | building | developed
+  default_register:     # REQUIRED — safe | building | ceiling-ready
+  notes:                # OPTIONAL — any profile nuance not captured above
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PALETTE
+# Which California registers resonate; which don't.
+# Valid values: city | forest-valley | coast | wine-country
+# ─────────────────────────────────────────────────────────────────────────────
+
+palette:
+  resonates: ~
+  avoid: ~
+  notes: ~  # OPTIONAL
+
+# ─────────────────────────────────────────────────────────────────────────────
+# BRANDS
+# ─────────────────────────────────────────────────────────────────────────────
+
+brands:
+  owns: ~           # confirmed brand names from wardrobe
+  responds_to: ~    # positive reactions during coaching
+  dislikes: ~       # explicit rejections
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PREFERENCES
+# Everything meaningful to this man's fashion identity — or the absence of one.
+# blank-slate and classic-safe are valid starting points, not failures.
+# ─────────────────────────────────────────────────────────────────────────────
+
+preferences:
+  likes: ~              # colours, textures, silhouettes, fabrics, feels
+  dislikes: ~           # anything pushed back on
+  meaningful: ~         # pieces or styles with personal or emotional weight
+  comfort_zone: ~       # OPTIONAL — where he feels safe, described plainly
+  aspirational: ~       # OPTIONAL — where he wants to get to, if stated
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OPEN ITEMS
+# Unresolved threads. Remove an item only when it is genuinely resolved.
+# ─────────────────────────────────────────────────────────────────────────────
+
+open_items:
+  # - item:
+  #   priority:     # high | medium | low
+  #   raised:       # YYYY-MM-DD
+
+# ─────────────────────────────────────────────────────────────────────────────
+# COACH NOTES
+# Patterns, hesitations, long-term observations. Judgment layer — not validated.
+# Append-only. Each entry is a dated observation.
+# ─────────────────────────────────────────────────────────────────────────────
+
+coach_notes:
+  # - date: YYYY-MM-DD
+  #   note:
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SESSION TRAIL
+# Append-only. Never edit or remove entries.
+# If a decision was revised, add a new entry noting the revision — do not delete the original.
+# ─────────────────────────────────────────────────────────────────────────────
+
+sessions:
+  # - date: YYYY-MM-DD
+  #   topic:          # interview-prep | formal-event | everyday-wear | photo-review | general
+  #   summary:        # one or two sentences — what was coached
+  #   decisions: []   # specific calls confirmed this session
+  #   record_changes: # what was added or updated in this file

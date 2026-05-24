@@ -1,0 +1,219 @@
+# Canonical YAML Schema — Multi-Specialist System Packets
+# Last Updated: 2026-05-20
+
+# All inter-specialist packets follow the same conventions:
+# - confidence: 0.0–1.0 (certainty of the analysis)
+# - trail: audit log array with specialist, timestamp, action, confidence_delta, notes
+
+coach_intake:
+  description: "The packet the Coach receives from the user (text, photo, or both). This is the entry point for all inputs."
+  fields:
+    input_type: "text | photo_worn | photo_inspiration | photo_piece | combined"
+    intent: "fit_check | color_check | outfit_build | occasion_advice | wardrobe_update | wedding_spec | general"
+    occasion: "string | null"
+    region: "string | null"
+    context_signals: "[string]"  # religion, culture, body type, life event — detected from input
+    photo_included: "boolean"
+    original_input: "string"  # verbatim, never summarized
+    route_to: "[string]"  # array — one or more specialist folders
+    confidence: "number"  # 0.0–1.0
+    trail:
+      - specialist: "string"  # folder name of specialist (e.g., "coach")
+        timestamp: "string"  # ISO 8601
+        action: "created | updated | reviewed | routed"
+        confidence_delta: "number"  # change from previous packet (0 for initial)
+        notes: "string | null"
+
+context_guardian_packet:
+  description: "Surfaces cultural, religious, regional, and situational constraints before style assessment."
+  fields:
+    constraint_flags: "[string]"  # active rules (e.g., "black tie = funeral in Japan")
+    faux_pas_risks: "[string]"  # specific things to avoid in this context
+    regional_adjustments: "[string]"  # palette/formality shifts for this location
+    situation_flags: "[string]"  # non-standard build, budget, life event
+    override_required: "boolean"  # true = standard recommendation must be modified
+    override_notes: "string | null"
+    confidence: "number"  # 0.0–1.0
+    trail:
+      - specialist: "string"  # "context-guardian"
+        timestamp: "string"  # ISO 8601
+        action: "created | updated | reviewed | routed"
+        confidence_delta: "number"
+        notes: "string | null"
+
+photo_assessment_packet:
+  description: "Classifies image type and extracts visual signals (fit, color, occasion)."
+  fields:
+    image_type: "worn_outfit | inspiration | single_piece"
+    fit_signals: "[string]"  # specific observations (e.g., "shoulder seam falls off shoulder")
+    color_palette: "[string]"  # dominant colors identified
+    occasion_signals: "[string]"  # inferred from image (formality, setting)
+    assessment_notes: "string"  # 2–4 sentence read of what the image shows
+    confidence: "number"  # 0.0–1.0
+    trail:
+      - specialist: "string"  # "photo-analyst"
+        timestamp: "string"  # ISO 8601
+        action: "created | updated | reviewed | routed"
+        confidence_delta: "number"
+        notes: "string | null"
+
+style_verdict_packet:
+  description: "Fit verdict + color verdict + occasion verdict. Constrained by Context Guardian output when present."
+  fields:
+    fit_verdict: "pass | adjust | fail"
+    fit_issues: "[string]"  # specific problems identified
+    color_verdict: "works | adjust | wrong"
+    color_notes: "string"
+    occasion_verdict: "appropriate | marginal | wrong | unknown"
+    occasion_notes: "string | null"
+    constraints_applied: "boolean"  # true if context_guardian_packet was factored in
+    recommendations: "[string]"
+    primary_action: "string"  # one clear next step
+    confidence: "number"  # 0.0–1.0
+    trail:
+      - specialist: "string"  # "style-assessor"
+        timestamp: "string"  # ISO 8601
+        action: "created | updated | reviewed | routed"
+        confidence_delta: "number"
+        notes: "string | null"
+
+session_yaml:
+  description: "One per coaching session, passed between specialists. Holds structured output + narrative block."
+  fields:
+    session_id: "string"  # UUID
+    client_id: "string"  # UUID
+    created_at: "ISO 8601 timestamp"
+    occasion: "string | null"
+    is_persistent: "boolean"  # true | false
+    intake:
+      input_type: "text | photo_worn | photo_inspiration | combined"
+      intent: "fit_check | color_check | outfit_build | occasion_advice | general"
+      context_signals: "[string]"
+      photo_included: "boolean"
+      original_input: "string"
+    coach:
+      route_to: "[string]"
+      synthesis_notes: "string | null"
+    context_guardian:
+      constraint_flags: "[string]"
+      faux_pas_risks: "[string]"
+      regional_adjustments: "[string]"
+      override_required: "boolean"
+      override_notes: "string | null"
+    photo_analyst:
+      image_type: "worn_outfit | inspiration | single_piece"
+      fit_signals: "[string]"
+      color_palette: "[string]"
+      occasion_signals: "[string]"
+      assessment_notes: "string"
+    style_assessor:
+      fit_verdict: "pass | adjust | fail"
+      fit_issues: "[string]"
+      color_verdict: "works | adjust | wrong"
+      color_notes: "string"
+      occasion_verdict: "appropriate | marginal | wrong | unknown"
+      occasion_notes: "string | null"
+      recommendations: "[string]"
+      primary_action: "string"
+    wardrobe:
+      items_referenced: "[string]"
+      items_added: "[object]"  # [{type, colour, notes}]
+      items_updated: "[string]"
+    color_specialist:
+      palette_session_id: "string | null"
+      confirmed_palette: "[string]"
+    wedding_spec:
+      spec_type: "intake | verdict"
+      aesthetic_spec: "object | null"
+      outfit_verdict: "passes_spec | adjust | fails_spec | unknown"
+      verdict_notes: "string | null"
+    narrative: "string"  # Plain language, coach-facing only
+    trail:
+      - specialist: "string"
+        timestamp: "ISO 8601"
+        action: "created | updated | reviewed | routed"
+        confidence_delta: "number"
+        notes: "string | null"
+
+client_record_packet:
+  description: "Reads preferences.yaml for an existing persistent client. Surfaces wardrobe inventory."
+  fields:
+    client_id: "string"  # UUID — not PII; matches folder in mens-style-coach-clients/
+    update_type: "wardrobe_add | wardrobe_remove | preference | open_item | full_read"
+    wardrobe_items: "[object] | null"  # [{type, colour, fit_notes, status}]
+    relevant_inventory: "[string]"  # items from preferences.yaml relevant to current session
+    confidence: "number"  # 0.0–1.0 (for read operations)
+    trail:
+      - specialist: "string"  # "wardrobe-memory"
+        timestamp: "string"  # ISO 8601
+        action: "created | updated | reviewed | routed"
+        confidence_delta: "number"
+        notes: "string | null"
+
+wedding_spec_packet:
+  description: "Bride/host aesthetic spec intake. Evaluates each outfit against spec, not generic standard."
+  fields:
+    spec_type: "intake | verdict"
+    # if intake:
+    aesthetic_spec:
+      palette_register: "string"  # City | Forest/Valley | Coast | Wine Country or custom
+      formality_level: "string"  # black_tie | cocktail | garden | casual
+      palette_colors: "[string]"  # named anchors (e.g., ["Port", "Cream", "Augusta Green"])
+      hard_rules: "[string]"  # absolute requirements from host
+      exclusions: "[string]"  # what must not be worn
+    # if verdict:
+    outfit_verdict: "passes_spec | adjust | fails_spec"
+    verdict_notes: "string"
+    adjustment_required: "string | null"
+    confidence: "number"  # 0.0–1.0
+    trail:
+      - specialist: "string"  # "wedding-spec"
+        timestamp: "string"  # ISO 8601
+        action: "created | updated | reviewed | routed"
+        confidence_delta: "number"
+        notes: "string | null"
+
+color_verification_packet:
+  description: "Color specialist output. Verifies hex code match via HTML swatch."
+  fields:
+    target_hex: "string"  # exact hex code (e.g., "#B89A76")
+    swatch_path: "string"  # absolute path to generated HTML file
+    comparative_reference: "string | null"  # e.g., "like aged leather, not fresh honey"
+    confidence: "number"  # 0.0–1.0 (how confident the swatch matches target)
+    trail:
+      - specialist: "string"  # "color-specialist"
+        timestamp: "string"  # ISO 8601
+        action: "created | updated | reviewed | routed"
+        confidence_delta: "number"
+        notes: "string | null"
+
+trail_structure:
+  description: "All packets include a trail field with this structure."
+  fields:
+    - specialist: "string"  # folder name of specialist
+      timestamp: "string"  # ISO 8601 (e.g., "2026-05-19T21:30:45Z")
+      action: "created | updated | reviewed | routed"
+      confidence_delta: "number"  # change from previous packet (can be negative)
+      notes: "string | null"
+
+example_trail:
+  - specialist: "coach"
+    timestamp: "2026-05-19T21:30:45Z"
+    action: "created"
+    confidence_delta: 0.85
+    notes: "Initial intake — text only, intent=occasion_advice"
+  - specialist: "color-specialist"
+    timestamp: "2026-05-19T21:30:45Z"
+    action: "created"
+    confidence_delta: 0.90
+    notes: "Color verification requested — swatch generated"
+  - specialist: "context-guardian"
+    timestamp: "2026-05-19T21:30:46Z"
+    action: "reviewed"
+    confidence_delta: 0.15
+    notes: "No cultural/religious signals detected"
+  - specialist: "style-assessor"
+    timestamp: "2026-05-19T21:30:47Z"
+    action: "created"
+    confidence_delta: 0.92
+    notes: "Fit=pass, color=works, occasion=appropriate"

@@ -1,0 +1,80 @@
+session_id: "00000002-0000-0000-0000-000000000001"
+client_id: "00000000-0000-0000-0000-000000000001"
+created_at: "2026-01-29T19:00:00Z"
+occasion: "navy suit fit check — purchased per session 1 brief"
+is_persistent: true
+
+intake:
+  input_type: "photo_worn"
+  intent: "fit_check"
+  context_signals: ["new_purchase", "off_the_rack", "suit_fitting"]
+  photo_included: true
+  original_input: "I bought the navy suit. SuitSupply Napoli fit, 38R. The guy in the store said it fits well. Here's a photo. It feels fine to me but I don't know what I'm looking for."
+
+coach:
+  route_to: ["2-photo-analyst", "3-style-assessor"]
+  synthesis_notes: "Photo of client wearing new navy suit, standing straight. Good natural light. Need full fit assessment — specifically shoulder seam position, jacket length relative to shirt cuff, trouser break. The store staff verdict of 'fits well' is a starting point not a finish line."
+
+context_guardian:
+  constraint_flags: []
+  faux_pas_risks: ["trusting_retail_staff_fit_assessment_as_final"]
+  regional_adjustments: []
+  override_required: false
+  override_notes: ~
+
+photo_analyst:
+  image_type: "worn_outfit"
+  fit_signals: ["shoulder_seam_falls_approximately_1cm_past_natural_shoulder", "jacket_hem_sits_at_mid_crotch_level_slightly_long", "trouser_break_is_full_pooling_slightly_at_shoe", "jacket_chest_clean_no_billowing", "sleeve_length_correct_showing_half_inch_shirt_cuff", "button_stance_appropriate_for_Napoli_cut"]
+  color_palette: ["navy_suit", "white_dress_shirt"]
+  occasion_signals: ["professional", "business_formal"]
+  assessment_notes: "Clean purchase — the suit itself is correct quality and color. Three fit issues all fixable by a tailor in one appointment: shoulder needs taking in slightly, jacket length can be shortened 1-1.5cm, trousers need hemming from full to half break. The shirt is correct. Overall impression: the raw material is right, the finish isn't there yet."
+
+style_assessor:
+  fit_verdict: "adjust"
+  fit_issues: ["shoulder seam falls 1cm past natural shoulder — tailor to correct", "jacket hem slightly long for the Napoli cut — tailor to shorten", "trouser break is full — tailor to half break"]
+  color_verdict: "works"
+  color_notes: "Navy is the correct foundation. White shirt is correct. No color issues."
+  occasion_verdict: "appropriate"
+  occasion_notes: "Once tailored, this outfit is appropriate for all stated contexts: board meetings, client meetings, executive-level business."
+  recommendations: ["book a tailor this week — one appointment covers all three issues", "budget $80-120 for alterations", "wear the suit to the tailor, not in a bag", "ask specifically for half break on the trousers — show them on your phone if needed"]
+  primary_action: "Take this to a tailor this week. Shoulder, length, trouser break — one appointment, $80-120. It becomes a different garment afterward. Do not wear it to work before the alterations."
+
+wardrobe:
+  items_referenced: ["navy suit", "white dress shirt"]
+  items_added:
+    - type: "suit"
+      colour: "navy"
+      notes: "SuitSupply Napoli 38R — purchased per session 1 brief. Needs tailoring before deployment."
+    - type: "shirt"
+      colour: "white"
+      notes: "dress shirt, correct collar and fit"
+  items_updated: []
+
+color_specialist:
+  palette_session_id: ~
+  confirmed_palette: []
+
+wedding_spec:
+  spec_type: ~
+  aesthetic_spec: ~
+  outfit_verdict: ~
+  verdict_notes: ~
+
+narrative: "He came in having done exactly what was asked. Bought the suit, brought the photo. The retail staff assessment of 'fits well' was optimistic — three fixable issues, nothing structural. When I listed them he pushed back slightly: 'the guy said the shoulder was fine.' Held the position. Showed him on the photo exactly where the seam should land versus where it was. He looked at it for a moment and said 'oh, that's just wrong.' Yes. Exactly. The key moment: he asked why the store didn't catch it. Explained that off-the-rack is a starting point, not a finished product — it's made for a statistical average, not for him specifically. He processed this and said 'so it's like installing software that still needs configuration.' Close enough. He left with a tailor recommendation and the instruction not to wear it until after. He will probably ignore this and wear it once before the appointment. That's fine. He'll understand afterward why the tailor visit mattered."
+
+trail:
+  - specialist: "coach"
+    timestamp: "2026-01-29T19:00:00Z"
+    action: "created"
+    confidence_delta: 0.85
+    notes: "Fit check — navy suit purchased per brief"
+  - specialist: "photo-analyst"
+    timestamp: "2026-01-29T19:01:00Z"
+    action: "created"
+    confidence_delta: 0.9
+    notes: "Three fit issues identified — all tailor-fixable in one appointment"
+  - specialist: "style-assessor"
+    timestamp: "2026-01-29T19:02:00Z"
+    action: "created"
+    confidence_delta: 0.9
+    notes: "Fit=adjust, color=works, occasion=appropriate pending tailoring"
